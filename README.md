@@ -1,2 +1,44 @@
-# lab-zabbix-grafana
-Laboratório de monitoramento com Zabbix 7 e Grafana em Docker
+# Lab Zabbix + Grafana
+
+Laboratório pessoal de monitoramento e observabilidade, montado para estudar
+administração de Zabbix e criação de dashboards no Grafana — habilidades que
+complementam minha atuação em NOC.
+
+## O que tem aqui
+
+- **Zabbix Server 7.0** + PostgreSQL 16, em Docker Compose
+- **Zabbix Agent 2** monitorando meu próprio notebook (host `notebook-yago`),
+  com o template *Linux by Zabbix agent*
+- **Item e trigger próprios**: carga de CPU por núcleo
+  (`system.cpu.load[percpu,avg1]`) com alerta de CPU sobrecarregada
+- **Item customizado de consumo da bateria em watts**, lendo
+  `/sys/class/power_supply/BAT0/power_now` com pré-processamento
+  (conversão de µW para W)
+- **Grafana** com dashboard próprio: CPU, memória disponível, consumo da
+  bateria, uptime e painel de problemas do Zabbix
+- **Notificação por e-mail** via Gmail (SMTP), filtrada apenas para
+  severidades **High** e **Disaster**, com mensagem de recuperação
+
+## Como subir o ambiente
+
+Pré-requisito: Docker com Compose.
+
+```bash
+docker compose up -d
+```
+
+- Zabbix: http://localhost:8080
+- Grafana: http://localhost:3000
+
+## Contexto
+
+Trabalho com NOC/monitoramento (alertas, priorização, escalonamento e
+janelas de manutenção no Zabbix 3/5/7). Este laboratório é onde pratico a
+parte de administração — templates, triggers e dashboards — sem tocar em
+produção.
+
+## Próximos passos
+
+- [ ] Adicionar o roteador de casa como segundo host (ping/portas)
+- [ ] Criar um template próprio a partir dos itens customizados
+- [ ] Explorar LLD (descoberta de baixo nível)
