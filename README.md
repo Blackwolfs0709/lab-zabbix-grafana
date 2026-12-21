@@ -19,6 +19,10 @@ complementam minha atuação em NOC.
 - **Notificação por e-mail** via Gmail (SMTP), filtrada apenas para
   severidades **High** e **Disaster**, com mensagem de recuperação
 
+## Dashboard
+
+![Dashboard Notebook do Yago no Grafana](docs/dashboard-grafana.png)
+
 ## Como subir o ambiente
 
 Pré-requisito: Docker com Compose.
