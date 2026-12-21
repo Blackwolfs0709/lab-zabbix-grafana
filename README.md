@@ -18,7 +18,7 @@ complementam minha atuação em NOC.
   bateria, uptime e painel de problemas do Zabbix
 - **Notificação por e-mail** via Gmail (SMTP), filtrada apenas para
   severidades **High** e **Disaster**, com mensagem de recuperação
-  - **Segundo host: roteador de casa** (ZTE, 192.168.0.1) monitorado via template *ICMP Ping* (simple checks): disponibilidade, perda de pacotes e tempo de resposta
+- **Segundo host: roteador de casa** (ZTE, 192.168.0.1) monitorado via template *ICMP Ping* (simple checks): disponibilidade, perda de pacotes e tempo de resposta
 
 ## Dashboard
 
