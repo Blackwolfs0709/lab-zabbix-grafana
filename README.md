@@ -68,3 +68,8 @@ Os JSONs exportados dos dois dashboards estão na pasta `grafana/`:
 - `grafana/operacao-e-sla.json` — dashboard "Operação e SLA"
 
 Para importar um deles no Grafana, acesse **Dashboards > New > Import**, envie o arquivo JSON desejado (ou cole o conteúdo dele) e confirme a importação, selecionando a fonte de dados do Zabbix quando solicitado.
+
+## Scripts
+
+### `scripts/check-rede.sh`
+Checagem rápida de rede em Shell: ping (ICMP) em um host e teste de portas TCP, com leitura do resultado (host vivo x serviço no ar). Uso: `./check-rede.sh [host] [porta...]` — sem argumentos, testa o roteador da rede local. Feito para acompanhar o lab: é a versão manual do que o Zabbix faz automaticamente no host `roteador-casa`.
