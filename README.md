@@ -19,7 +19,7 @@ complementam minha atuação em NOC.
 - **Notificação por e-mail** via Gmail (SMTP), filtrada apenas para
   severidades **High** e **Disaster**, com mensagem de recuperação
 - **Segundo host: roteador de casa** (ZTE, 192.168.0.1) monitorado via template *ICMP Ping* (simple checks): disponibilidade, perda de pacotes e tempo de resposta
-- **Template próprio** (`Template Yago - Notebook`) com os itens customizados e a trigger de CPU, vinculado ao host do notebook. Inclui a regra de descoberta "Descoberta de sistemas de arquivos" (`vfs.fs.discovery`, filtro só para a raiz `/`), com protótipos de item de espaço livre (bytes e %) e protótipo de trigger de aviso abaixo de 15% livre; o item descoberto já coleta o espaço livre da raiz.
+- **Template próprio** (`Template Yago - Notebook`) com os itens customizados e a trigger de CPU, vinculado ao host do notebook. Inclui a regra de descoberta "Descoberta de sistemas de arquivos" (`vfs.fs.discovery`, filtro só para a raiz `/`), com protótipos de item de espaço livre (bytes e %) e protótipo de trigger de aviso abaixo de 15% livre; o item descoberto já coleta o espaço livre da raiz. O arquivo exportado está em `templates/template-yago-notebook.yaml` e pode ser importado em Data collection > Templates > Import.
 
 ## Dashboard
 
