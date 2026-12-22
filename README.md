@@ -34,6 +34,8 @@ complementam minha atuação em NOC.
 
 ![Dashboard Notebook do Yago no Grafana](docs/dashboard-grafana.png)
 
+![Dashboard Operação e SLA](docs/dashboard-operacao-sla.png)
+
 ## Como subir o ambiente
 
 Pré-requisito: Docker com Compose.
