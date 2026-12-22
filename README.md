@@ -59,3 +59,12 @@ produção.
 - [x] Adicionar o roteador de casa como segundo host (ping/portas)
 - [x] Criar um template próprio a partir dos itens customizados
 - [x] Explorar LLD (descoberta de baixo nível)
+
+## Dashboards Grafana (JSON)
+
+Os JSONs exportados dos dois dashboards estão na pasta `grafana/`:
+
+- `grafana/infraestrutura-fisica.json` — dashboard "Infraestrutura física"
+- `grafana/operacao-e-sla.json` — dashboard "Operação e SLA"
+
+Para importar um deles no Grafana, acesse **Dashboards > New > Import**, envie o arquivo JSON desejado (ou cole o conteúdo dele) e confirme a importação, selecionando a fonte de dados do Zabbix quando solicitado.
