@@ -24,6 +24,9 @@ complementam minha atuação em NOC.
 - **Macro**: `{$DISCO_LIVRE_MIN}` no template, usada na trigger prototype de disco (limiar configurável por host)
 - **Dependência entre triggers**: o alerta de GitHub inacessível depende do roteador estar respondendo ao ping (evita tempestade de alertas)
 - **Manutenção programada**: diária 03:00-04:00 para o notebook (com coleta de dados, sem alertas)
+- **Escalação de alerta**: action de e-mail reenvia após 30 min se o problema High/Disaster continuar
+- **Item calculado**: "Disco usado (%)" derivado do espaço livre descoberto via LLD
+- **Usuário somente leitura**: usuário `noc` (grupo NOC somente leitura, permissão Read nos hosts)
 ## Dashboard
 
 ![Dashboard Notebook do Yago no Grafana](docs/dashboard-grafana.png)
