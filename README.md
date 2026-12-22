@@ -47,4 +47,4 @@ produção.
 
 - [x] Adicionar o roteador de casa como segundo host (ping/portas)
 - [x] Criar um template próprio a partir dos itens customizados
-- [ x] Explorar LLD (descoberta de baixo nível)
+- [x] Explorar LLD (descoberta de baixo nível)
