@@ -27,6 +27,9 @@ complementam minha atuação em NOC.
 - **Escalação de alerta**: action de e-mail reenvia após 30 min se o problema High/Disaster continuar
 - **Item calculado**: "Disco usado (%)" derivado do espaço livre descoberto via LLD
 - **Usuário somente leitura**: usuário `noc` (grupo NOC somente leitura, permissão Read nos hosts)
+- **Tags e inventário**: tags de ambiente/criticidade nos hosts e inventário do notebook
+- **Serviço e SLA**: serviço "Lab no ar" com SLA de 99% (semanal, 24x7), alimentado por triggers etiquetadas `scope=lab`
+- **Dashboards Grafana**: dois dashboards separados, "Infraestrutura física" (hardware) e "Operação e SLA" (status HTTP, problemas, disco e SLA em 100%), com regra de alerta do Grafana para disco abaixo de 15%
 ## Dashboard
 
 ![Dashboard Notebook do Yago no Grafana](docs/dashboard-grafana.png)
