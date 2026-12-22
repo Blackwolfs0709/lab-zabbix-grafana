@@ -21,7 +21,9 @@ complementam minha atuação em NOC.
 - **Segundo host: roteador de casa** (ZTE, 192.168.0.1) monitorado via template *ICMP Ping* (simple checks): disponibilidade, perda de pacotes e tempo de resposta
 - **Template próprio** (`Template Yago - Notebook`) com os itens customizados e a trigger de CPU, vinculado ao host do notebook. Inclui a regra de descoberta "Descoberta de sistemas de arquivos" (`vfs.fs.discovery`, filtro só para a raiz `/`), com protótipos de item de espaço livre (bytes e %) e protótipo de trigger de aviso abaixo de 15% livre; o item descoberto já coleta o espaço livre da raiz. O arquivo exportado está em `templates/template-yago-notebook.yaml` e pode ser importado em Data collection > Templates > Import.
 - **Monitoramento web**: item HTTP agent que verifica a cada 5 min se a página do repositório no GitHub responde 200 (preprocessing por regex extraindo o código HTTP dos headers), com trigger Warning "Repositório do lab inacessível no GitHub" se o status for diferente de 200
-
+- **Macro**: `{$DISCO_LIVRE_MIN}` no template, usada na trigger prototype de disco (limiar configurável por host)
+- **Dependência entre triggers**: o alerta de GitHub inacessível depende do roteador estar respondendo ao ping (evita tempestade de alertas)
+- **Manutenção programada**: diária 03:00-04:00 para o notebook (com coleta de dados, sem alertas)
 ## Dashboard
 
 ![Dashboard Notebook do Yago no Grafana](docs/dashboard-grafana.png)
