@@ -1,0 +1,59 @@
+zabbix_export:
+  version: '7.0'
+  template_groups:
+    - uuid: 7df96b18c230490a9a0a9e2307226338
+      name: Templates
+  templates:
+    - uuid: 88ef9ecfb2f4411fb45c4af28eb33018
+      template: 'Template Yago - Notebook'
+      name: 'Template Yago - Notebook'
+      groups:
+        - name: Templates
+      items:
+        - uuid: 6abe3c9ff1ba4734aee53b0df40dec04
+          name: 'Carga da CPU por núcleo (1 min)'
+          key: 'system.cpu.load[percpu,avg1]'
+          delay: 30s
+          value_type: FLOAT
+          triggers:
+            - uuid: 494d5a3ee4d943269ce14f5ae0b0a9d0
+              expression: 'avg(/Template Yago - Notebook/system.cpu.load[percpu,avg1],2m)>1'
+              name: 'CPU sobrecarregada no notebook'
+              priority: WARNING
+        - uuid: 0f923f3d0dca4c59910c2f1c4b327ab9
+          name: 'Consumo da bateria (W)'
+          key: 'vfs.file.contents[/hostfs/sys/class/power_supply/BAT0/power_now]'
+          delay: 30s
+          value_type: FLOAT
+          units: W
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '1.0E-6'
+      discovery_rules:
+        - uuid: 44caabfb18de4cb4b138723401cc8ca6
+          name: 'Descoberta de sistemas de arquivos'
+          key: vfs.fs.discovery
+          delay: 1h
+          filter:
+            conditions:
+              - macro: '{#FSNAME}'
+                value: ^/$
+                formulaid: A
+          item_prototypes:
+            - uuid: 60718abdbc4b4c33aaad35418c5ee327
+              name: 'Espaço livre em {#FSNAME}'
+              key: 'vfs.fs.size[{#FSNAME},free]'
+              delay: 5m
+              units: B
+            - uuid: c11136a66d7a4cef8bcab29a5e9df294
+              name: 'Espaço livre em {#FSNAME} (%)'
+              key: 'vfs.fs.size[{#FSNAME},pfree]'
+              delay: 5m
+              value_type: FLOAT
+              units: '%'
+              trigger_prototypes:
+                - uuid: 2eea26c761164c20832c1b40db1c011e
+                  expression: 'last(/Template Yago - Notebook/vfs.fs.size[{#FSNAME},pfree])<15'
+                  name: 'Pouco espaço livre em {#FSNAME}'
+                  priority: WARNING
