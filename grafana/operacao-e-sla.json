@@ -1,733 +1,929 @@
 {
-  "apiVersion": "dashboard.grafana.app/v2",
-  "kind": "Dashboard",
-  "metadata": {
-    "name": "adqnngs",
-    "namespace": "default",
-    "uid": "c0cc0167-a9e4-4475-80df-3dce105eeda0",
-    "resourceVersion": "1797930528566998",
-    "generation": 4,
-    "creationTimestamp": "2026-12-22T08:57:00Z",
-    "labels": {
-      "grafana.app/deprecatedInternalID": "592324518035456"
-    },
-    "annotations": {
-      "grafana.app/createdBy": "user:eg7l0zb6g25fkf",
-      "grafana.app/saved-from-ui": "Grafana v13.4.0 (e360c799ed)",
-      "grafana.app/updatedBy": "user:eg7l0zb6g25fkf",
-      "grafana.app/updatedTimestamp": "2026-12-22T09:08:48Z"
-    }
-  },
-  "spec": {
-    "annotations": [
+  "annotations": {
+    "list": [
       {
-        "kind": "AnnotationQuery",
-        "spec": {
-          "query": {
-            "kind": "DataQuery",
-            "group": "grafana",
-            "version": "v0",
-            "datasource": {
-              "name": "-- Grafana --"
-            },
-            "spec": {}
-          },
-          "enable": true,
-          "hide": true,
-          "iconColor": "rgba(0, 211, 255, 1)",
-          "name": "Annotations & Alerts",
-          "builtIn": true
-        }
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
       }
-    ],
-    "cursorSync": "Off",
-    "editable": true,
-    "elements": {
-      "panel-1": {
-        "kind": "Panel",
-        "spec": {
-          "id": 1,
-          "title": "Espaço livre no disco (%)",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "alexanderzobnin-zabbix-datasource",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "fg7lbbgvo4jk0c"
-                      },
-                      "spec": {
-                        "application": {
-                          "filter": ""
-                        },
-                        "countTriggersBy": "",
-                        "evaltype": "0",
-                        "functions": [],
-                        "group": {
-                          "filter": "Linux servers"
-                        },
-                        "host": {
-                          "filter": "notebook-yago"
-                        },
-                        "item": {
-                          "filter": "Espaço livre em / (%)"
-                        },
-                        "itemTag": {
-                          "filter": ""
-                        },
-                        "macro": {
-                          "filter": ""
-                        },
-                        "options": {
-                          "count": false,
-                          "disableDataAlignment": false,
-                          "showDisabledItems": false,
-                          "skipEmptyValues": false,
-                          "useTrends": "default",
-                          "useZabbixValueMapping": false
-                        },
-                        "proxy": {
-                          "filter": ""
-                        },
-                        "queryType": "0",
-                        "resultFormat": "time_series",
-                        "schema": 13,
-                        "table": {
-                          "skipEmptyValues": false
-                        },
-                        "tableConfig": {
-                          "entityPattern": {
-                            "extractNameRegex": "",
-                            "pattern": "",
-                            "searchType": "itemName"
-                          },
-                          "metrics": []
-                        },
-                        "tags": {
-                          "filter": ""
-                        },
-                        "textFilter": "",
-                        "trigger": {
-                          "filter": ""
-                        }
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "alexanderzobnin-zabbix-datasource",
+        "uid": "fg7lbbgvo4jk0c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
           },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "13.4.0",
-            "spec": {
-              "options": {
-                "colorMode": "value",
-                "graphMode": "area",
-                "justifyMode": "auto",
-                "orientation": "auto",
-                "percentChangeColorMode": "standard",
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "showPercentChange": false,
-                "textMode": "auto",
-                "wideLayout": true
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
               },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": 0,
-                        "color": "green"
-                      },
-                      {
-                        "value": 80,
-                        "color": "red"
-                      }
-                    ]
-                  },
-                  "color": {
-                    "mode": "thresholds"
-                  }
-                },
-                "overrides": []
+              {
+                "color": "red",
+                "value": 80
               }
-            }
+            ]
+          },
+          "unit": "percent"
+        }
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "application": {
+            "filter": ""
+          },
+          "countTriggersBy": "",
+          "datasource": {
+            "type": "alexanderzobnin-zabbix-datasource",
+            "uid": "fg7lbbgvo4jk0c"
+          },
+          "evaltype": "0",
+          "functions": [],
+          "group": {
+            "filter": "Linux servers"
+          },
+          "host": {
+            "filter": "notebook-yago"
+          },
+          "item": {
+            "filter": "Espaço livre em / (%)"
+          },
+          "itemTag": {
+            "filter": ""
+          },
+          "macro": {
+            "filter": ""
+          },
+          "options": {
+            "count": false,
+            "disableDataAlignment": false,
+            "showDisabledItems": false,
+            "skipEmptyValues": false,
+            "useTrends": "default",
+            "useZabbixValueMapping": false
+          },
+          "proxy": {
+            "filter": ""
+          },
+          "queryType": "0",
+          "refId": "A",
+          "resultFormat": "time_series",
+          "schema": 13,
+          "table": {
+            "skipEmptyValues": false
+          },
+          "tableConfig": {
+            "entityPattern": {
+              "extractNameRegex": "",
+              "pattern": "",
+              "searchType": "itemName"
+            },
+            "metrics": []
+          },
+          "tags": {
+            "filter": ""
+          },
+          "textFilter": "",
+          "trigger": {
+            "filter": ""
+          }
+        }
+      ],
+      "title": "Espaço livre no disco (%)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "alexanderzobnin-zabbix-datasource",
+        "uid": "fg7lbbgvo4jk0c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 200
+              },
+              {
+                "color": "#EAB839",
+                "value": 300
+              }
+            ]
           }
         }
       },
-      "panel-2": {
-        "kind": "Panel",
-        "spec": {
-          "id": 2,
-          "title": "GitHub do lab (HTTP)",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "alexanderzobnin-zabbix-datasource",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "fg7lbbgvo4jk0c"
-                      },
-                      "spec": {
-                        "application": {
-                          "filter": ""
-                        },
-                        "countTriggersBy": "",
-                        "evaltype": "0",
-                        "functions": [],
-                        "group": {
-                          "filter": "Linux servers"
-                        },
-                        "host": {
-                          "filter": "notebook-yago"
-                        },
-                        "item": {
-                          "filter": "GitHub do lab respondendo (HTTP)"
-                        },
-                        "itemTag": {
-                          "filter": ""
-                        },
-                        "macro": {
-                          "filter": ""
-                        },
-                        "options": {
-                          "count": false,
-                          "disableDataAlignment": false,
-                          "showDisabledItems": false,
-                          "skipEmptyValues": false,
-                          "useTrends": "default",
-                          "useZabbixValueMapping": false
-                        },
-                        "proxy": {
-                          "filter": ""
-                        },
-                        "queryType": "0",
-                        "resultFormat": "time_series",
-                        "schema": 13,
-                        "table": {
-                          "skipEmptyValues": false
-                        },
-                        "tableConfig": {
-                          "entityPattern": {
-                            "extractNameRegex": "",
-                            "pattern": "",
-                            "searchType": "itemName"
-                          },
-                          "metrics": []
-                        },
-                        "tags": {
-                          "filter": ""
-                        },
-                        "textFilter": "",
-                        "trigger": {
-                          "filter": ""
-                        }
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "application": {
+            "filter": ""
           },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "13.4.0",
-            "spec": {
-              "options": {
-                "colorMode": "value",
-                "graphMode": "area",
-                "justifyMode": "auto",
-                "orientation": "auto",
-                "percentChangeColorMode": "standard",
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "showPercentChange": false,
-                "textMode": "auto",
-                "wideLayout": true
+          "countTriggersBy": "",
+          "datasource": {
+            "type": "alexanderzobnin-zabbix-datasource",
+            "uid": "fg7lbbgvo4jk0c"
+          },
+          "evaltype": "0",
+          "functions": [],
+          "group": {
+            "filter": "Linux servers"
+          },
+          "host": {
+            "filter": "notebook-yago"
+          },
+          "item": {
+            "filter": "GitHub do lab respondendo (HTTP)"
+          },
+          "itemTag": {
+            "filter": ""
+          },
+          "macro": {
+            "filter": ""
+          },
+          "options": {
+            "count": false,
+            "disableDataAlignment": false,
+            "showDisabledItems": false,
+            "skipEmptyValues": false,
+            "useTrends": "default",
+            "useZabbixValueMapping": false
+          },
+          "proxy": {
+            "filter": ""
+          },
+          "queryType": "0",
+          "refId": "A",
+          "resultFormat": "time_series",
+          "schema": 13,
+          "table": {
+            "skipEmptyValues": false
+          },
+          "tableConfig": {
+            "entityPattern": {
+              "extractNameRegex": "",
+              "pattern": "",
+              "searchType": "itemName"
+            },
+            "metrics": []
+          },
+          "tags": {
+            "filter": ""
+          },
+          "textFilter": "",
+          "trigger": {
+            "filter": ""
+          }
+        }
+      ],
+      "title": "GitHub do lab (HTTP)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "alexanderzobnin-zabbix-datasource",
+        "uid": "fg7lbbgvo4jk0c"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "id": 3,
+      "options": {
+        "ackEventColor": "rgb(56, 219, 156)",
+        "ackField": true,
+        "ageField": false,
+        "allowDangerousHTML": false,
+        "customLastChangeFormat": false,
+        "customTagColumns": "",
+        "dataLinks": [],
+        "descriptionAtNewLine": false,
+        "descriptionField": true,
+        "fontSize": "100%",
+        "highlightBackground": false,
+        "highlightNewEvents": false,
+        "highlightNewerThan": "1h",
+        "hostField": true,
+        "hostGroups": false,
+        "hostIpField": false,
+        "hostProxy": false,
+        "hostTechNameField": false,
+        "lastChangeFormat": "",
+        "layout": "table",
+        "markAckEvents": false,
+        "okEventColor": "rgb(56, 189, 113)",
+        "opdataField": false,
+        "pageSize": 10,
+        "problemTimeline": true,
+        "severityField": true,
+        "showDatasourceName": false,
+        "showSearchFilter": false,
+        "showTags": true,
+        "sortProblems": "lastchange",
+        "soundAlerts": false,
+        "soundCustomUrl": "",
+        "soundMinSeverity": 4,
+        "soundRepeat": false,
+        "soundTone": "beep",
+        "soundVolume": 80,
+        "statusField": true,
+        "statusIcon": false,
+        "triggerSeverity": [
+          {
+            "color": "rgb(108, 108, 108)",
+            "priority": 0,
+            "severity": "Not classified",
+            "show": true
+          },
+          {
+            "color": "rgb(120, 158, 183)",
+            "priority": 1,
+            "severity": "Information",
+            "show": true
+          },
+          {
+            "color": "rgb(175, 180, 36)",
+            "priority": 2,
+            "severity": "Warning",
+            "show": true
+          },
+          {
+            "color": "rgb(255, 137, 30)",
+            "priority": 3,
+            "severity": "Average",
+            "show": true
+          },
+          {
+            "color": "rgb(255, 101, 72)",
+            "priority": 4,
+            "severity": "High",
+            "show": true
+          },
+          {
+            "color": "rgb(215, 0, 0)",
+            "priority": 5,
+            "severity": "Disaster",
+            "show": true
+          }
+        ]
+      },
+      "pluginVersion": "6.13.0",
+      "targets": [
+        {
+          "application": {
+            "filter": ""
+          },
+          "countTriggersBy": "",
+          "datasource": {
+            "type": "alexanderzobnin-zabbix-datasource",
+            "uid": "fg7lbbgvo4jk0c"
+          },
+          "evaltype": "0",
+          "functions": [],
+          "group": {
+            "filter": "Linux servers"
+          },
+          "host": {
+            "filter": "notebook-yago"
+          },
+          "item": {
+            "filter": ""
+          },
+          "itemTag": {
+            "filter": ""
+          },
+          "macro": {
+            "filter": ""
+          },
+          "options": {
+            "acknowledged": 2,
+            "count": false,
+            "disableDataAlignment": false,
+            "hostProxy": false,
+            "hostsInMaintenance": false,
+            "limit": 1001,
+            "minSeverity": 0,
+            "showDisabledItems": false,
+            "skipEmptyValues": false,
+            "sortProblems": "default",
+            "useTimeRange": false,
+            "useTrends": "default",
+            "useZabbixValueMapping": false
+          },
+          "proxy": {
+            "filter": ""
+          },
+          "queryType": "5",
+          "refId": "A",
+          "resultFormat": "time_series",
+          "schema": 13,
+          "showProblems": "problems",
+          "table": {
+            "skipEmptyValues": false
+          },
+          "tableConfig": {
+            "entityPattern": {
+              "extractNameRegex": "",
+              "pattern": "",
+              "searchType": "itemName"
+            },
+            "metrics": []
+          },
+          "tags": {
+            "filter": ""
+          },
+          "textFilter": "",
+          "trigger": {
+            "filter": ""
+          }
+        }
+      ],
+      "title": "Problemas atuais",
+      "type": "alexanderzobnin-zabbix-triggers-panel"
+    },
+    {
+      "datasource": {
+        "type": "alexanderzobnin-zabbix-datasource",
+        "uid": "fg7lbbgvo4jk0c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
               },
-              "fieldConfig": {
-                "defaults": {
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": 0,
-                        "color": "red"
-                      },
-                      {
-                        "value": 200,
-                        "color": "green"
-                      },
-                      {
-                        "value": 300,
-                        "color": "#EAB839"
-                      }
-                    ]
-                  },
-                  "color": {
-                    "mode": "thresholds"
-                  }
-                },
-                "overrides": []
+              {
+                "color": "yellow",
+                "value": 95
+              },
+              {
+                "color": "green",
+                "value": 99
               }
-            }
+            ]
+          },
+          "unit": "percent"
+        }
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "application": {
+            "filter": ""
+          },
+          "countTriggersBy": "",
+          "datasource": {
+            "type": "alexanderzobnin-zabbix-datasource",
+            "uid": "fg7lbbgvo4jk0c"
+          },
+          "evaltype": "0",
+          "functions": [],
+          "group": {
+            "filter": ""
+          },
+          "host": {
+            "filter": ""
+          },
+          "itServiceFilter": "Lab no ar",
+          "item": {
+            "filter": ""
+          },
+          "itemTag": {
+            "filter": ""
+          },
+          "macro": {
+            "filter": ""
+          },
+          "options": {
+            "count": false,
+            "disableDataAlignment": false,
+            "showDisabledItems": false,
+            "skipEmptyValues": false,
+            "useTrends": "default",
+            "useZabbixValueMapping": false
+          },
+          "proxy": {
+            "filter": ""
+          },
+          "queryType": "1",
+          "refId": "A",
+          "resultFormat": "time_series",
+          "schema": 13,
+          "slaFilter": "SLA do lab",
+          "slaInterval": "none",
+          "slaProperty": "sla",
+          "table": {
+            "skipEmptyValues": false
+          },
+          "tableConfig": {
+            "entityPattern": {
+              "extractNameRegex": "",
+              "pattern": "",
+              "searchType": "itemName"
+            },
+            "metrics": []
+          },
+          "tags": {
+            "filter": ""
+          },
+          "textFilter": "",
+          "trigger": {
+            "filter": ""
+          }
+        }
+      ],
+      "title": "SLA / disponibilidade",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "alexanderzobnin-zabbix-datasource",
+        "uid": "fg7lbbgvo4jk0c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
           }
         }
       },
-      "panel-3": {
-        "kind": "Panel",
-        "spec": {
-          "id": 3,
-          "title": "Problemas atuais",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "alexanderzobnin-zabbix-datasource",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "fg7lbbgvo4jk0c"
-                      },
-                      "spec": {
-                        "application": {
-                          "filter": ""
-                        },
-                        "countTriggersBy": "",
-                        "evaltype": "0",
-                        "functions": [],
-                        "group": {
-                          "filter": "Linux servers"
-                        },
-                        "host": {
-                          "filter": "notebook-yago"
-                        },
-                        "item": {
-                          "filter": ""
-                        },
-                        "itemTag": {
-                          "filter": ""
-                        },
-                        "macro": {
-                          "filter": ""
-                        },
-                        "options": {
-                          "acknowledged": 2,
-                          "count": false,
-                          "disableDataAlignment": false,
-                          "hostProxy": false,
-                          "hostsInMaintenance": false,
-                          "limit": 1001,
-                          "minSeverity": 0,
-                          "showDisabledItems": false,
-                          "skipEmptyValues": false,
-                          "sortProblems": "default",
-                          "useTimeRange": false,
-                          "useTrends": "default",
-                          "useZabbixValueMapping": false
-                        },
-                        "proxy": {
-                          "filter": ""
-                        },
-                        "queryType": "5",
-                        "resultFormat": "time_series",
-                        "schema": 13,
-                        "showProblems": "problems",
-                        "table": {
-                          "skipEmptyValues": false
-                        },
-                        "tableConfig": {
-                          "entityPattern": {
-                            "extractNameRegex": "",
-                            "pattern": "",
-                            "searchType": "itemName"
-                          },
-                          "metrics": []
-                        },
-                        "tags": {
-                          "filter": ""
-                        },
-                        "textFilter": "",
-                        "trigger": {
-                          "filter": ""
-                        }
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
-              ],
-              "transformations": [],
-              "queryOptions": {}
-            }
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 18
+      },
+      "id": 5,
+      "options": {
+        "cellHeight": "sm",
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "application": {
+            "filter": ""
           },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "alexanderzobnin-zabbix-triggers-panel",
-            "version": "6.13.0",
-            "spec": {
-              "options": {
-                "ackEventColor": "rgb(56, 219, 156)",
-                "ackField": true,
-                "ageField": false,
-                "allowDangerousHTML": false,
-                "customLastChangeFormat": false,
-                "customTagColumns": "",
-                "dataLinks": [],
-                "descriptionAtNewLine": false,
-                "descriptionField": true,
-                "fontSize": "100%",
-                "highlightBackground": false,
-                "highlightNewEvents": false,
-                "highlightNewerThan": "1h",
-                "hostField": true,
-                "hostGroups": false,
-                "hostIpField": false,
-                "hostProxy": false,
-                "hostTechNameField": false,
-                "lastChangeFormat": "",
-                "layout": "table",
-                "markAckEvents": false,
-                "okEventColor": "rgb(56, 189, 113)",
-                "opdataField": false,
-                "pageSize": 10,
-                "problemTimeline": true,
-                "severityField": true,
-                "showDatasourceName": false,
-                "showSearchFilter": false,
-                "showTags": true,
-                "sortProblems": "lastchange",
-                "soundAlerts": false,
-                "soundCustomUrl": "",
-                "soundMinSeverity": 4,
-                "soundRepeat": false,
-                "soundTone": "beep",
-                "soundVolume": 80,
-                "statusField": true,
-                "statusIcon": false,
-                "triggerSeverity": [
+          "countTriggersBy": "",
+          "datasource": {
+            "type": "alexanderzobnin-zabbix-datasource",
+            "uid": "fg7lbbgvo4jk0c"
+          },
+          "evaltype": "0",
+          "functions": [
+            {
+              "added": true,
+              "def": {
+                "category": "Transform",
+                "defaultParams": [
+                  "1m",
+                  "avg"
+                ],
+                "name": "groupBy",
+                "params": [
                   {
-                    "color": "rgb(108, 108, 108)",
-                    "priority": 0,
-                    "severity": "Not classified",
-                    "show": true
+                    "name": "interval",
+                    "type": "string"
                   },
                   {
-                    "color": "rgb(120, 158, 183)",
-                    "priority": 1,
-                    "severity": "Information",
-                    "show": true
-                  },
-                  {
-                    "color": "rgb(175, 180, 36)",
-                    "priority": 2,
-                    "severity": "Warning",
-                    "show": true
-                  },
-                  {
-                    "color": "rgb(255, 137, 30)",
-                    "priority": 3,
-                    "severity": "Average",
-                    "show": true
-                  },
-                  {
-                    "color": "rgb(255, 101, 72)",
-                    "priority": 4,
-                    "severity": "High",
-                    "show": true
-                  },
-                  {
-                    "color": "rgb(215, 0, 0)",
-                    "priority": 5,
-                    "severity": "Disaster",
-                    "show": true
+                    "name": "function",
+                    "options": [
+                      "avg",
+                      "min",
+                      "max",
+                      "sum",
+                      "count",
+                      "median",
+                      "first",
+                      "last"
+                    ],
+                    "type": "string"
                   }
                 ]
               },
-              "fieldConfig": {
-                "defaults": {},
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-4": {
-        "kind": "Panel",
-        "spec": {
-          "id": 4,
-          "title": "SLA / disponibilidade",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "alexanderzobnin-zabbix-datasource",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "fg7lbbgvo4jk0c"
-                      },
-                      "spec": {
-                        "application": {
-                          "filter": ""
-                        },
-                        "countTriggersBy": "",
-                        "evaltype": "0",
-                        "functions": [],
-                        "group": {
-                          "filter": ""
-                        },
-                        "host": {
-                          "filter": ""
-                        },
-                        "itServiceFilter": "Lab no ar",
-                        "item": {
-                          "filter": ""
-                        },
-                        "itemTag": {
-                          "filter": ""
-                        },
-                        "macro": {
-                          "filter": ""
-                        },
-                        "options": {
-                          "count": false,
-                          "disableDataAlignment": false,
-                          "showDisabledItems": false,
-                          "skipEmptyValues": false,
-                          "useTrends": "default",
-                          "useZabbixValueMapping": false
-                        },
-                        "proxy": {
-                          "filter": ""
-                        },
-                        "queryType": "1",
-                        "resultFormat": "time_series",
-                        "schema": 13,
-                        "slaFilter": "SLA do lab",
-                        "slaInterval": "none",
-                        "slaProperty": "sla",
-                        "table": {
-                          "skipEmptyValues": false
-                        },
-                        "tableConfig": {
-                          "entityPattern": {
-                            "extractNameRegex": "",
-                            "pattern": "",
-                            "searchType": "itemName"
-                          },
-                          "metrics": []
-                        },
-                        "tags": {
-                          "filter": ""
-                        },
-                        "textFilter": "",
-                        "trigger": {
-                          "filter": ""
-                        }
-                      }
-                    },
-                    "refId": "A",
-                    "hidden": false
-                  }
-                }
+              "params": [
+                "1m",
+                "avg"
               ],
-              "transformations": [],
-              "queryOptions": {}
+              "text": "groupBy(1m, avg)"
             }
+          ],
+          "group": {
+            "filter": "Linux servers"
           },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "stat",
-            "version": "13.4.0",
-            "spec": {
-              "options": {
-                "colorMode": "value",
-                "graphMode": "area",
-                "justifyMode": "auto",
-                "orientation": "auto",
-                "percentChangeColorMode": "standard",
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "showPercentChange": false,
-                "textMode": "auto",
-                "wideLayout": true
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "min": 0,
-                  "max": 100,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": 0,
-                        "color": "red"
-                      },
-                      {
-                        "value": 95,
-                        "color": "yellow"
-                      },
-                      {
-                        "value": 99,
-                        "color": "green"
-                      }
-                    ]
+          "host": {
+            "filter": "notebook-yago"
+          },
+          "item": {
+            "filter": "Carga da CPU por núcleo (1 min)"
+          },
+          "itemTag": {
+            "filter": ""
+          },
+          "macro": {
+            "filter": ""
+          },
+          "options": {
+            "count": false,
+            "disableDataAlignment": false,
+            "showDisabledItems": false,
+            "skipEmptyValues": false,
+            "useTrends": "default",
+            "useZabbixValueMapping": false
+          },
+          "proxy": {
+            "filter": ""
+          },
+          "queryType": "0",
+          "refId": "A",
+          "resultFormat": "time_series",
+          "schema": 13,
+          "table": {
+            "skipEmptyValues": false
+          },
+          "tableConfig": {
+            "entityPattern": {
+              "extractNameRegex": "",
+              "pattern": "",
+              "searchType": "itemName"
+            },
+            "metrics": []
+          },
+          "tags": {
+            "filter": ""
+          },
+          "textFilter": "",
+          "trigger": {
+            "filter": ""
+          }
+        },
+        {
+          "application": {
+            "filter": ""
+          },
+          "countTriggersBy": "",
+          "datasource": {
+            "type": "alexanderzobnin-zabbix-datasource",
+            "uid": "fg7lbbgvo4jk0c"
+          },
+          "evaltype": "0",
+          "functions": [
+            {
+              "added": true,
+              "def": {
+                "category": "Transform",
+                "defaultParams": [
+                  "1m",
+                  "avg"
+                ],
+                "name": "groupBy",
+                "params": [
+                  {
+                    "name": "interval",
+                    "type": "string"
                   },
-                  "color": {
-                    "mode": "thresholds"
+                  {
+                    "name": "function",
+                    "options": [
+                      "avg",
+                      "min",
+                      "max",
+                      "sum",
+                      "count",
+                      "median",
+                      "first",
+                      "last"
+                    ],
+                    "type": "string"
                   }
-                },
-                "overrides": []
-              }
+                ]
+              },
+              "params": [
+                "1m",
+                "avg"
+              ],
+              "text": "groupBy(1m, avg)"
             }
+          ],
+          "group": {
+            "filter": "Linux servers"
+          },
+          "host": {
+            "filter": "notebook-yago"
+          },
+          "item": {
+            "filter": "Espaço livre em / (%)"
+          },
+          "itemTag": {
+            "filter": ""
+          },
+          "macro": {
+            "filter": ""
+          },
+          "options": {
+            "count": false,
+            "disableDataAlignment": false,
+            "showDisabledItems": false,
+            "skipEmptyValues": false,
+            "useTrends": "default",
+            "useZabbixValueMapping": false
+          },
+          "proxy": {
+            "filter": ""
+          },
+          "queryType": "0",
+          "refId": "B",
+          "resultFormat": "time_series",
+          "schema": 13,
+          "table": {
+            "skipEmptyValues": false
+          },
+          "tableConfig": {
+            "entityPattern": {
+              "extractNameRegex": "",
+              "pattern": "",
+              "searchType": "itemName"
+            },
+            "metrics": []
+          },
+          "tags": {
+            "filter": ""
+          },
+          "textFilter": "",
+          "trigger": {
+            "filter": ""
+          }
+        },
+        {
+          "application": {
+            "filter": ""
+          },
+          "countTriggersBy": "",
+          "datasource": {
+            "type": "alexanderzobnin-zabbix-datasource",
+            "uid": "fg7lbbgvo4jk0c"
+          },
+          "evaltype": "0",
+          "functions": [
+            {
+              "added": true,
+              "def": {
+                "category": "Transform",
+                "defaultParams": [
+                  "1m",
+                  "avg"
+                ],
+                "name": "groupBy",
+                "params": [
+                  {
+                    "name": "interval",
+                    "type": "string"
+                  },
+                  {
+                    "name": "function",
+                    "options": [
+                      "avg",
+                      "min",
+                      "max",
+                      "sum",
+                      "count",
+                      "median",
+                      "first",
+                      "last"
+                    ],
+                    "type": "string"
+                  }
+                ]
+              },
+              "params": [
+                "1m",
+                "avg"
+              ],
+              "text": "groupBy(1m, avg)"
+            }
+          ],
+          "group": {
+            "filter": "Linux servers"
+          },
+          "host": {
+            "filter": "notebook-yago"
+          },
+          "item": {
+            "filter": "Consumo da bateria (W)"
+          },
+          "itemTag": {
+            "filter": ""
+          },
+          "macro": {
+            "filter": ""
+          },
+          "options": {
+            "count": false,
+            "disableDataAlignment": false,
+            "showDisabledItems": false,
+            "skipEmptyValues": false,
+            "useTrends": "default",
+            "useZabbixValueMapping": false
+          },
+          "proxy": {
+            "filter": ""
+          },
+          "queryType": "0",
+          "refId": "C",
+          "resultFormat": "time_series",
+          "schema": 13,
+          "table": {
+            "skipEmptyValues": false
+          },
+          "tableConfig": {
+            "entityPattern": {
+              "extractNameRegex": "",
+              "pattern": "",
+              "searchType": "itemName"
+            },
+            "metrics": []
+          },
+          "tags": {
+            "filter": ""
+          },
+          "textFilter": "",
+          "trigger": {
+            "filter": ""
           }
         }
-      }
-    },
-    "layout": {
-      "kind": "AutoGridLayout",
-      "spec": {
-        "maxColumnCount": 3,
-        "columnWidthMode": "standard",
-        "rowHeightMode": "standard",
-        "items": [
-          {
-            "kind": "AutoGridLayoutItem",
-            "spec": {
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-1"
-              }
-            }
-          },
-          {
-            "kind": "AutoGridLayoutItem",
-            "spec": {
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-2"
-              }
-            }
-          },
-          {
-            "kind": "AutoGridLayoutItem",
-            "spec": {
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-3"
-              }
-            }
-          },
-          {
-            "kind": "AutoGridLayoutItem",
-            "spec": {
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-4"
-              }
-            }
-          }
-        ]
-      }
-    },
-    "links": [],
-    "liveNow": false,
-    "preload": false,
-    "tags": [],
-    "timeSettings": {
-      "timezone": "browser",
-      "from": "now-6h",
-      "to": "now",
-      "autoRefresh": "",
-      "autoRefreshIntervals": [
-        "5s",
-        "10s",
-        "30s",
-        "1m",
-        "5m",
-        "15m",
-        "30m",
-        "1h",
-        "2h",
-        "1d"
       ],
-      "hideTimepicker": false,
-      "fiscalYearStartMonth": 0
-    },
-    "title": "Operação e SLA",
-    "variables": [],
-    "preferences": {
-      "layout": {
-        "kind": "AutoGridLayout",
-        "spec": {
-          "maxColumnCount": 3,
-          "columnWidthMode": "standard",
-          "rowHeightMode": "standard",
-          "items": []
+      "title": "Tabela multi-métrica (lab)",
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {}
         }
-      }
+      ],
+      "type": "table"
     }
-  }
+  ],
+  "preload": false,
+  "refresh": "",
+  "schemaVersion": 42,
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "5s",
+      "10s",
+      "30s",
+      "1m",
+      "5m",
+      "15m",
+      "30m",
+      "1h",
+      "2h",
+      "1d"
+    ]
+  },
+  "timezone": "America/Sao_Paulo",
+  "title": "Operação e SLA",
+  "version": 8,
+  "uid": "adqnngs",
+  "id": 592324518035456
 }
