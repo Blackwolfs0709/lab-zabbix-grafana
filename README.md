@@ -36,6 +36,17 @@ complementam minha atuação em NOC.
 
 ![Dashboard Operação e SLA](docs/dashboard-operacao-sla.png)
 
+### Tabela multi-métrica (dashboard "Operação e SLA")
+
+Painel de tabela em largura total que cruza três itens do Zabbix numa única visão por minuto: carga da CPU por núcleo (1 min), espaço livre em `/` (%) e consumo da bateria (W).
+
+- As três queries usam `groupBy(1m, avg)` para alinhar séries coletadas em intervalos diferentes nos mesmos timestamps de minuto.
+- O disco é coletado a cada ~5 minutos, por isso a coluna aparece só nesses minutos — sem preenchimento artificial de valores.
+- Bateria em 0 W = notebook ligado na tomada.
+- Fuso do dashboard fixado em America/Sao_Paulo.
+
+![Tabela multi-métrica no Grafana](docs/grafana-tabela-multi-metrica.png)
+
 ## Como subir o ambiente
 
 Pré-requisito: Docker com Compose.
