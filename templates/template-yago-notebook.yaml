@@ -20,6 +20,9 @@ zabbix_export:
               expression: 'avg(/Template Yago - Notebook/system.cpu.load[percpu,avg1],2m)>1'
               name: 'CPU sobrecarregada no notebook'
               priority: WARNING
+              tags:
+                - tag: scope
+                  value: lab
         - uuid: 0f923f3d0dca4c59910c2f1c4b327ab9
           name: 'Consumo da bateria (W)'
           key: 'vfs.file.contents[/hostfs/sys/class/power_supply/BAT0/power_now]'
@@ -54,6 +57,12 @@ zabbix_export:
               units: '%'
               trigger_prototypes:
                 - uuid: 2eea26c761164c20832c1b40db1c011e
-                  expression: 'last(/Template Yago - Notebook/vfs.fs.size[{#FSNAME},pfree])<15'
+                  expression: 'last(/Template Yago - Notebook/vfs.fs.size[{#FSNAME},pfree])<{$DISCO_LIVRE_MIN}'
                   name: 'Pouco espaço livre em {#FSNAME}'
                   priority: WARNING
+                  tags:
+                    - tag: scope
+                      value: lab
+      macros:
+        - macro: '{$DISCO_LIVRE_MIN}'
+          value: '15'
