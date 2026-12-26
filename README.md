@@ -49,7 +49,7 @@ Painel de tabela em largura total que cruza três itens do Zabbix numa única vi
 
 ## Registro de acionamento (protótipo)
 
-O protótipo em [`registro-acionamento/index.html`](registro-acionamento/index.html) é uma página local que lista alertas (horário, criticidade, host e problema), permite selecionar a equipe acionada e o analista que tratou o caso e gera o template de registro para WhatsApp, com botão de copiar. Os alertas atuais são fictícios, apenas para laboratório; o próximo passo é consultar a API do Zabbix do lab.
+O protótipo em [`registro-acionamento/index.html`](registro-acionamento/index.html) é uma página local que lista alertas (horário, criticidade, host e problema), permite selecionar a equipe acionada e o analista que tratou o caso e gera o template de registro para WhatsApp, com botão de copiar. A página busca os problemas ativos na API do Zabbix do lab (`problem.get` + `trigger.get`); sem token, ela mostra alertas fictícios. Para usar de verdade, rode `python3 registro-acionamento/servidor.py`, abra http://localhost:8090 e cole o token da API na página (o token não fica salvo no repositório).
 
 ## Como subir o ambiente
 
