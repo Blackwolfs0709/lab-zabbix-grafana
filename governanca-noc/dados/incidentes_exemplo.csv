@@ -1,0 +1,250 @@
+id,inicio,fim,duracao_min,host,problema,criticidade,reconhecido
+1000001,2026-09-27 10:10:49,2026-09-27 11:40:49,90,roteador-matriz,CPU acima de 90% por 5 minutos,Alta,Sim
+1000002,2026-09-27 22:10:58,2026-09-28 00:49:58,159,servidor-web-02,Servico HTTP nao responde,Alta,Sim
+1000003,2026-09-27 22:28:24,2026-09-27 23:47:24,79,servidor-web-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000004,2026-09-28 09:48:11,2026-09-28 11:55:11,127,roteador-matriz,Servico HTTP nao responde,Alta,Sim
+1000005,2026-09-28 12:44:13,2026-09-28 13:44:13,60,app-interno-01,Backup noturno falhou,Alta,Sim
+1000006,2026-09-28 14:15:28,2026-09-28 15:08:28,53,servidor-web-02,Fila de e-mails acima do limite,Media,Sim
+1000007,2026-09-28 15:10:24,2026-09-28 18:04:24,174,firewall-01,Backup noturno falhou,Alta,Sim
+1000008,2026-09-29 02:56:54,2026-09-29 03:54:54,58,servidor-web-02,Memoria acima de 85%,Media,Sim
+1000009,2026-09-29 18:51:52,2026-09-29 23:31:52,280,servidor-arquivos,Host indisponivel (ICMP),Desastre,Sim
+1000010,2026-09-30 05:50:19,2026-09-30 07:08:19,78,firewall-01,CPU acima de 90% por 5 minutos,Alta,Nao
+1000011,2026-09-30 23:14:15,2026-10-01 01:11:15,117,firewall-01,Backup noturno falhou,Alta,Sim
+1000012,2026-10-01 15:24:19,2026-10-01 17:14:19,110,roteador-matriz,CPU acima de 90% por 5 minutos,Alta,Sim
+1000013,2026-10-02 02:17:45,2026-10-02 02:55:45,38,banco-dados-01,Servico HTTP nao responde,Alta,Sim
+1000014,2026-10-02 04:49:23,2026-10-02 05:33:23,44,roteador-matriz,Disco com menos de 15% livre,Media,Sim
+1000015,2026-10-02 21:28:41,2026-10-02 22:07:41,39,servidor-web-01,Latencia alta no link WAN,Media,Sim
+1000016,2026-10-03 02:05:35,2026-10-03 04:50:35,165,servidor-arquivos,CPU acima de 90% por 5 minutos,Alta,Sim
+1000017,2026-10-03 08:19:03,2026-10-03 10:36:03,137,banco-dados-01,Backup noturno falhou,Alta,Sim
+1000018,2026-10-03 10:51:59,2026-10-03 11:34:59,43,app-interno-01,Memoria acima de 85%,Media,Nao
+1000019,2026-10-03 15:27:17,2026-10-03 16:22:17,55,backup-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000020,2026-10-03 15:53:21,2026-10-03 18:53:21,180,banco-dados-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000021,2026-10-03 20:49:31,2026-10-03 22:46:31,117,backup-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000022,2026-10-05 04:42:49,2026-10-05 05:04:49,22,servidor-web-02,Backup noturno falhou,Alta,Sim
+1000023,2026-10-05 11:38:36,2026-10-05 13:25:36,107,servidor-web-02,Zabbix agent is not available (for 5m),Alta,Sim
+1000024,2026-10-05 13:11:34,2026-10-05 14:38:34,87,banco-dados-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000025,2026-10-05 14:12:20,2026-10-05 18:47:20,275,roteador-matriz,Host indisponivel (ICMP),Desastre,Sim
+1000026,2026-10-06 03:08:39,2026-10-06 04:25:39,77,servidor-web-01,Memoria acima de 85%,Media,Sim
+1000027,2026-10-06 09:10:47,2026-10-06 11:02:47,112,firewall-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000028,2026-10-06 11:39:36,2026-10-06 11:59:36,20,servidor-web-02,Memoria acima de 85%,Media,Sim
+1000029,2026-10-07 02:53:47,2026-10-07 04:11:47,78,banco-dados-01,Fila de e-mails acima do limite,Media,Sim
+1000030,2026-10-07 08:42:02,2026-10-07 09:25:02,43,app-interno-01,Memoria acima de 85%,Media,Nao
+1000031,2026-10-08 08:29:43,2026-10-08 09:40:43,71,firewall-01,Servico HTTP nao responde,Alta,Sim
+1000032,2026-10-08 18:31:09,2026-10-08 19:47:09,76,backup-01,Disco com menos de 15% livre,Media,Sim
+1000033,2026-10-08 20:48:35,2026-10-08 23:38:35,170,roteador-matriz,Zabbix agent is not available (for 5m),Alta,Sim
+1000034,2026-10-08 20:52:29,2026-10-08 21:27:29,35,roteador-matriz,Servico HTTP nao responde,Alta,Sim
+1000035,2026-10-08 21:09:43,2026-10-08 23:40:43,151,roteador-matriz,Zabbix agent is not available (for 5m),Alta,Sim
+1000036,2026-10-09 03:08:30,2026-10-09 04:31:30,83,backup-01,Memoria acima de 85%,Media,Sim
+1000037,2026-10-09 08:54:22,2026-10-09 09:16:22,22,servidor-web-02,Disco com menos de 15% livre,Media,Sim
+1000038,2026-10-09 12:50:34,2026-10-09 13:06:34,16,servidor-web-02,Disco com menos de 15% livre,Media,Sim
+1000039,2026-10-10 00:34:03,2026-10-10 00:57:03,23,roteador-matriz,Latencia alta no link WAN,Media,Sim
+1000040,2026-10-10 07:29:02,2026-10-10 08:35:02,66,firewall-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000041,2026-10-11 02:09:43,2026-10-11 04:49:43,160,servidor-web-02,CPU acima de 90% por 5 minutos,Alta,Sim
+1000042,2026-10-13 19:19:09,2026-10-13 19:40:09,21,roteador-matriz,Latencia alta no link WAN,Media,Sim
+1000043,2026-10-14 01:18:10,2026-10-14 03:20:10,122,servidor-web-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000044,2026-10-14 01:19:19,2026-10-14 02:27:19,68,firewall-01,Disco com menos de 15% livre,Media,Sim
+1000045,2026-10-15 05:42:28,2026-10-15 07:03:28,81,backup-01,Fila de e-mails acima do limite,Media,Sim
+1000046,2026-10-15 08:52:32,2026-10-15 10:16:32,84,servidor-web-01,Fila de e-mails acima do limite,Media,Sim
+1000047,2026-10-15 09:24:19,2026-10-15 10:38:19,74,banco-dados-01,Memoria acima de 85%,Media,Sim
+1000048,2026-10-15 15:47:09,2026-10-15 16:24:09,37,servidor-web-02,Backup noturno falhou,Alta,Sim
+1000049,2026-10-15 18:11:57,2026-10-15 20:56:57,165,roteador-matriz,CPU acima de 90% por 5 minutos,Alta,Sim
+1000050,2026-10-15 18:33:51,2026-10-15 21:22:51,169,servidor-arquivos,CPU acima de 90% por 5 minutos,Alta,Nao
+1000051,2026-10-15 20:37:13,2026-10-15 21:58:13,81,firewall-01,Servico HTTP nao responde,Alta,Sim
+1000052,2026-10-16 06:38:40,2026-10-16 08:18:40,100,servidor-web-02,Zabbix agent is not available (for 5m),Alta,Sim
+1000053,2026-10-16 15:22:49,2026-10-16 15:44:49,22,servidor-web-02,Memoria acima de 85%,Media,Sim
+1000054,2026-10-16 21:43:31,2026-10-16 23:32:31,109,servidor-web-02,CPU acima de 90% por 5 minutos,Alta,Nao
+1000055,2026-10-17 01:52:36,2026-10-17 04:31:36,159,firewall-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000056,2026-10-18 17:07:29,2026-10-18 18:09:29,62,firewall-01,Host indisponivel (ICMP),Desastre,Nao
+1000057,2026-10-18 18:06:32,2026-10-18 19:33:32,87,servidor-web-02,Backup noturno falhou,Alta,Nao
+1000058,2026-10-19 06:19:00,2026-10-19 07:51:00,92,roteador-matriz,CPU acima de 90% por 5 minutos,Alta,Sim
+1000059,2026-10-19 08:21:56,2026-10-19 10:28:56,127,backup-01,Host indisponivel (ICMP),Desastre,Sim
+1000060,2026-10-20 05:51:17,2026-10-20 07:59:17,128,firewall-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000061,2026-10-20 09:30:25,2026-10-20 10:57:25,87,banco-dados-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000062,2026-10-20 16:43:38,2026-10-20 16:54:38,11,servidor-web-02,Disco com menos de 15% livre,Media,Sim
+1000063,2026-10-21 12:02:45,2026-10-21 12:41:45,39,servidor-web-01,Certificado SSL vence em 7 dias,Aviso,Nao
+1000064,2026-10-21 19:54:26,2026-10-21 20:46:26,52,servidor-web-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000065,2026-10-22 16:32:21,2026-10-22 16:47:21,15,servidor-arquivos,Latencia alta no link WAN,Media,Sim
+1000066,2026-10-22 19:07:22,2026-10-22 21:50:22,163,app-interno-01,CPU acima de 90% por 5 minutos,Alta,Nao
+1000067,2026-10-23 07:34:50,2026-10-23 07:54:50,20,banco-dados-01,Certificado SSL vence em 7 dias,Aviso,Nao
+1000068,2026-10-23 22:33:50,2026-10-23 22:59:50,26,banco-dados-01,Backup noturno falhou,Alta,Sim
+1000069,2026-10-24 02:11:51,2026-10-24 02:31:51,20,firewall-01,Certificado SSL vence em 7 dias,Aviso,Sim
+1000070,2026-10-24 13:04:18,2026-10-24 13:18:18,14,backup-01,Disco com menos de 15% livre,Media,Sim
+1000071,2026-10-25 04:20:09,2026-10-25 05:09:09,49,roteador-matriz,Disco com menos de 15% livre,Media,Sim
+1000072,2026-10-25 14:02:45,2026-10-25 14:47:45,45,servidor-web-02,Disco com menos de 15% livre,Media,Nao
+1000073,2026-10-25 16:59:30,2026-10-25 19:41:30,162,servidor-arquivos,Host indisponivel (ICMP),Desastre,Nao
+1000074,2026-10-25 18:05:40,2026-10-25 18:37:40,32,firewall-01,Fila de e-mails acima do limite,Media,Sim
+1000075,2026-10-26 02:15:52,2026-10-26 03:55:52,100,app-interno-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000076,2026-10-26 08:42:38,2026-10-26 10:05:38,83,roteador-matriz,Disco com menos de 15% livre,Media,Sim
+1000077,2026-10-26 19:48:50,2026-10-26 22:25:50,157,roteador-matriz,CPU acima de 90% por 5 minutos,Alta,Sim
+1000078,2026-10-26 20:28:00,2026-10-26 22:12:00,104,servidor-arquivos,Servico HTTP nao responde,Alta,Sim
+1000079,2026-10-26 21:39:53,2026-10-26 22:16:53,37,firewall-01,Certificado SSL vence em 7 dias,Aviso,Sim
+1000080,2026-10-27 01:13:04,2026-10-27 03:54:04,161,banco-dados-01,Servico HTTP nao responde,Alta,Sim
+1000081,2026-10-27 11:03:31,2026-10-27 11:35:31,32,firewall-01,Disco com menos de 15% livre,Media,Sim
+1000082,2026-10-28 03:12:20,2026-10-28 04:25:20,73,app-interno-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000083,2026-10-28 11:36:12,2026-10-28 13:49:12,133,backup-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000084,2026-10-28 18:02:43,2026-10-28 18:33:43,31,servidor-web-02,Latencia alta no link WAN,Media,Sim
+1000085,2026-10-29 03:51:25,2026-10-29 05:14:25,83,roteador-matriz,Host indisponivel (ICMP),Desastre,Sim
+1000086,2026-10-29 06:08:49,2026-10-29 06:34:49,26,servidor-web-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000087,2026-10-29 11:56:54,2026-10-29 12:34:54,38,backup-01,Backup noturno falhou,Alta,Sim
+1000088,2026-10-29 20:53:28,2026-10-29 22:51:28,118,backup-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000089,2026-10-29 22:19:41,2026-10-29 23:06:41,47,app-interno-01,Servico HTTP nao responde,Alta,Sim
+1000090,2026-10-30 12:59:59,2026-10-30 15:17:59,138,servidor-web-01,Servico HTTP nao responde,Alta,Sim
+1000091,2026-10-31 11:27:04,2026-10-31 12:21:04,54,backup-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000092,2026-11-02 03:10:35,2026-11-02 04:16:35,66,app-interno-01,Memoria acima de 85%,Media,Nao
+1000093,2026-11-02 10:19:14,2026-11-02 12:40:14,141,backup-01,Backup noturno falhou,Alta,Sim
+1000094,2026-11-02 12:52:36,2026-11-02 17:08:36,256,backup-01,Host indisponivel (ICMP),Desastre,Sim
+1000095,2026-11-02 15:45:57,2026-11-02 17:18:57,93,roteador-matriz,CPU acima de 90% por 5 minutos,Alta,Sim
+1000096,2026-11-02 19:13:59,2026-11-02 19:40:59,27,banco-dados-01,Memoria acima de 85%,Media,Sim
+1000097,2026-11-03 05:53:21,2026-11-03 06:29:21,36,app-interno-01,Servico HTTP nao responde,Alta,Sim
+1000098,2026-11-03 12:55:45,2026-11-03 13:31:45,36,app-interno-01,Disco com menos de 15% livre,Media,Sim
+1000099,2026-11-04 02:08:53,2026-11-04 02:20:53,12,app-interno-01,Fila de e-mails acima do limite,Media,Sim
+1000100,2026-11-05 03:53:23,2026-11-05 05:52:23,119,app-interno-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000101,2026-11-05 15:49:47,2026-11-05 16:27:47,38,backup-01,Latencia alta no link WAN,Media,Sim
+1000102,2026-11-05 20:58:53,2026-11-05 22:44:53,106,app-interno-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000103,2026-11-06 13:30:11,2026-11-06 14:14:11,44,servidor-web-01,Certificado SSL vence em 7 dias,Aviso,Nao
+1000104,2026-11-06 21:34:09,2026-11-06 22:15:09,41,app-interno-01,Servico HTTP nao responde,Alta,Sim
+1000105,2026-11-07 03:08:35,2026-11-07 05:05:35,117,servidor-arquivos,CPU acima de 90% por 5 minutos,Alta,Sim
+1000106,2026-11-07 06:42:18,2026-11-07 07:40:18,58,firewall-01,Latencia alta no link WAN,Media,Sim
+1000107,2026-11-07 22:45:19,2026-11-07 23:25:19,40,backup-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000108,2026-11-08 05:43:57,2026-11-08 06:37:57,54,roteador-matriz,Fila de e-mails acima do limite,Media,Sim
+1000109,2026-11-08 19:24:37,2026-11-08 23:37:37,253,servidor-web-01,Host indisponivel (ICMP),Desastre,Nao
+1000110,2026-11-08 21:24:41,2026-11-08 22:23:41,59,roteador-matriz,CPU acima de 90% por 5 minutos,Alta,Sim
+1000111,2026-11-09 07:22:29,2026-11-09 07:59:29,37,backup-01,Memoria acima de 85%,Media,Sim
+1000112,2026-11-09 20:28:52,2026-11-09 23:23:52,175,servidor-web-02,CPU acima de 90% por 5 minutos,Alta,Sim
+1000113,2026-11-09 22:05:27,2026-11-10 00:53:27,168,servidor-web-01,Zabbix agent is not available (for 5m),Alta,Nao
+1000114,2026-11-10 05:48:31,2026-11-10 06:17:31,29,app-interno-01,Certificado SSL vence em 7 dias,Aviso,Nao
+1000115,2026-11-10 07:47:54,2026-11-10 09:17:54,90,roteador-matriz,Memoria acima de 85%,Media,Sim
+1000116,2026-11-10 21:07:22,2026-11-11 00:00:22,173,servidor-web-02,Backup noturno falhou,Alta,Sim
+1000117,2026-11-11 04:38:02,2026-11-11 07:14:02,156,app-interno-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000118,2026-11-11 05:16:37,2026-11-11 06:19:37,63,app-interno-01,Host indisponivel (ICMP),Desastre,Nao
+1000119,2026-11-11 06:16:51,2026-11-11 07:24:51,68,banco-dados-01,Fila de e-mails acima do limite,Media,Sim
+1000120,2026-11-11 18:11:32,2026-11-11 18:55:32,44,backup-01,Fila de e-mails acima do limite,Media,Sim
+1000121,2026-11-12 09:55:00,2026-11-12 10:46:00,51,roteador-matriz,Memoria acima de 85%,Media,Nao
+1000122,2026-11-12 10:43:57,2026-11-12 12:05:57,82,backup-01,Backup noturno falhou,Alta,Sim
+1000123,2026-11-12 20:39:41,2026-11-12 23:05:41,146,servidor-arquivos,Zabbix agent is not available (for 5m),Alta,Sim
+1000124,2026-11-12 22:48:25,2026-11-12 23:41:25,53,firewall-01,Latencia alta no link WAN,Media,Nao
+1000125,2026-11-13 09:40:42,2026-11-13 10:02:42,22,roteador-matriz,Zabbix agent is not available (for 5m),Alta,Sim
+1000126,2026-11-13 21:08:15,2026-11-13 21:48:15,40,backup-01,Disco com menos de 15% livre,Media,Sim
+1000127,2026-11-14 03:12:43,2026-11-14 03:33:43,21,firewall-01,Latencia alta no link WAN,Media,Sim
+1000128,2026-11-14 13:48:17,2026-11-14 16:36:17,168,servidor-arquivos,Zabbix agent is not available (for 5m),Alta,Sim
+1000129,2026-11-14 20:37:03,2026-11-14 21:57:03,80,servidor-arquivos,Disco com menos de 15% livre,Media,Sim
+1000130,2026-11-15 02:03:34,2026-11-15 03:22:34,79,servidor-web-02,Zabbix agent is not available (for 5m),Alta,Sim
+1000131,2026-11-15 05:28:18,2026-11-15 06:35:18,67,roteador-matriz,Servico HTTP nao responde,Alta,Sim
+1000132,2026-11-15 11:25:48,2026-11-15 13:59:48,154,firewall-01,Servico HTTP nao responde,Alta,Nao
+1000133,2026-11-16 03:31:05,2026-11-16 05:23:05,112,banco-dados-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000134,2026-11-16 14:35:51,2026-11-16 15:06:51,31,servidor-web-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000135,2026-11-17 01:21:22,2026-11-17 03:46:22,145,servidor-web-02,CPU acima de 90% por 5 minutos,Alta,Nao
+1000136,2026-11-17 09:02:14,2026-11-17 10:08:14,66,servidor-arquivos,Disco com menos de 15% livre,Media,Sim
+1000137,2026-11-17 09:30:43,2026-11-17 10:41:43,71,servidor-web-02,Fila de e-mails acima do limite,Media,Nao
+1000138,2026-11-17 14:07:12,2026-11-17 14:40:12,33,banco-dados-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000139,2026-11-17 21:34:02,2026-11-17 22:57:02,83,servidor-web-02,Zabbix agent is not available (for 5m),Alta,Sim
+1000140,2026-11-18 02:24:38,2026-11-18 03:53:38,89,roteador-matriz,Memoria acima de 85%,Media,Sim
+1000141,2026-11-18 06:43:06,2026-11-18 07:07:06,24,app-interno-01,Certificado SSL vence em 7 dias,Aviso,Sim
+1000142,2026-11-18 15:27:04,2026-11-18 15:49:04,22,roteador-matriz,Memoria acima de 85%,Media,Sim
+1000143,2026-11-18 18:13:03,2026-11-18 19:34:03,81,banco-dados-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000144,2026-11-18 19:44:59,2026-11-18 21:10:59,86,backup-01,Disco com menos de 15% livre,Media,Sim
+1000145,2026-11-18 22:07:09,2026-11-19 00:23:09,136,servidor-web-02,Servico HTTP nao responde,Alta,Sim
+1000146,2026-11-19 21:18:07,2026-11-19 22:48:07,90,roteador-matriz,Latencia alta no link WAN,Media,Sim
+1000147,2026-11-20 04:22:49,2026-11-20 09:14:49,292,firewall-01,Host indisponivel (ICMP),Desastre,Nao
+1000148,2026-11-20 05:02:50,2026-11-20 06:40:50,98,firewall-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000149,2026-11-20 10:44:20,2026-11-20 12:47:20,123,firewall-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000150,2026-11-20 16:51:59,2026-11-20 17:21:59,30,app-interno-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000151,2026-11-21 01:11:49,2026-11-21 02:29:49,78,servidor-web-01,CPU acima de 90% por 5 minutos,Alta,Nao
+1000152,2026-11-21 11:14:14,2026-11-21 11:44:14,30,banco-dados-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000153,2026-11-21 20:43:29,2026-11-21 20:59:29,16,app-interno-01,Certificado SSL vence em 7 dias,Aviso,Sim
+1000154,2026-11-22 02:48:55,2026-11-22 04:37:55,109,app-interno-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000155,2026-11-22 12:47:49,2026-11-22 14:31:49,104,app-interno-01,Backup noturno falhou,Alta,Sim
+1000156,2026-11-22 15:51:24,2026-11-22 17:11:24,80,servidor-web-01,Fila de e-mails acima do limite,Media,Sim
+1000157,2026-11-22 19:15:19,2026-11-22 21:18:19,123,servidor-web-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000158,2026-11-23 02:17:42,2026-11-23 02:51:42,34,servidor-arquivos,Disco com menos de 15% livre,Media,Sim
+1000159,2026-11-23 08:30:23,2026-11-23 08:46:23,16,roteador-matriz,Disco com menos de 15% livre,Media,Sim
+1000160,2026-11-23 09:46:12,2026-11-23 12:10:12,144,servidor-web-02,Zabbix agent is not available (for 5m),Alta,Sim
+1000161,2026-11-23 18:43:08,2026-11-23 19:13:08,30,firewall-01,Latencia alta no link WAN,Media,Sim
+1000162,2026-11-24 01:57:02,2026-11-24 02:46:02,49,backup-01,CPU acima de 90% por 5 minutos,Alta,Nao
+1000163,2026-11-24 11:20:25,2026-11-24 12:54:25,94,firewall-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000164,2026-11-24 17:16:08,2026-11-24 18:24:08,68,banco-dados-01,Disco com menos de 15% livre,Media,Sim
+1000165,2026-11-25 16:12:48,2026-11-25 16:39:48,27,servidor-web-02,Memoria acima de 85%,Media,Sim
+1000166,2026-11-26 06:15:34,2026-11-26 07:29:34,74,firewall-01,Disco com menos de 15% livre,Media,Nao
+1000167,2026-11-26 09:15:05,2026-11-26 12:05:05,170,backup-01,Zabbix agent is not available (for 5m),Alta,Nao
+1000168,2026-11-26 14:34:32,2026-11-26 15:26:32,52,app-interno-01,Disco com menos de 15% livre,Media,Sim
+1000169,2026-11-26 18:04:13,2026-11-26 19:25:13,81,app-interno-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000170,2026-11-27 07:31:01,2026-11-27 09:52:01,141,app-interno-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000171,2026-11-27 17:19:28,2026-11-27 17:48:28,29,backup-01,Latencia alta no link WAN,Media,Nao
+1000172,2026-11-27 18:32:20,2026-11-27 19:24:20,52,servidor-web-02,Fila de e-mails acima do limite,Media,Nao
+1000173,2026-11-27 23:45:44,2026-11-28 00:53:44,68,servidor-web-01,Memoria acima de 85%,Media,Sim
+1000174,2026-11-28 04:30:38,2026-11-28 06:09:38,99,servidor-web-02,Host indisponivel (ICMP),Desastre,Sim
+1000175,2026-11-29 11:50:02,2026-11-29 13:51:02,121,servidor-web-02,Zabbix agent is not available (for 5m),Alta,Nao
+1000176,2026-11-30 05:02:58,2026-11-30 06:59:58,117,servidor-arquivos,Backup noturno falhou,Alta,Sim
+1000177,2026-12-01 00:42:28,2026-12-01 02:01:28,79,servidor-web-01,Disco com menos de 15% livre,Media,Sim
+1000178,2026-12-01 03:06:58,2026-12-01 04:39:58,93,roteador-matriz,Servico HTTP nao responde,Alta,Sim
+1000179,2026-12-01 08:14:17,2026-12-01 08:59:17,45,backup-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000180,2026-12-01 11:26:28,2026-12-01 13:09:28,103,servidor-web-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000181,2026-12-01 15:40:08,2026-12-01 18:15:08,155,app-interno-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000182,2026-12-02 05:49:24,2026-12-02 06:29:24,40,app-interno-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000183,2026-12-02 08:18:11,2026-12-02 08:32:11,14,roteador-matriz,Certificado SSL vence em 7 dias,Aviso,Sim
+1000184,2026-12-02 10:56:25,2026-12-02 11:18:25,22,backup-01,Zabbix agent is not available (for 5m),Alta,Nao
+1000185,2026-12-02 21:07:41,2026-12-02 23:20:41,133,servidor-arquivos,CPU acima de 90% por 5 minutos,Alta,Nao
+1000186,2026-12-03 00:19:38,2026-12-03 01:01:38,42,backup-01,Fila de e-mails acima do limite,Media,Nao
+1000187,2026-12-03 02:19:37,2026-12-03 03:30:37,71,servidor-web-02,Disco com menos de 15% livre,Media,Sim
+1000188,2026-12-03 09:57:46,2026-12-03 10:44:46,47,servidor-web-01,Memoria acima de 85%,Media,Nao
+1000189,2026-12-03 19:37:32,2026-12-03 22:21:32,164,servidor-web-01,Zabbix agent is not available (for 5m),Alta,Nao
+1000190,2026-12-04 07:55:48,2026-12-04 08:41:48,46,roteador-matriz,Latencia alta no link WAN,Media,Sim
+1000191,2026-12-04 11:50:21,2026-12-04 15:28:21,218,firewall-01,Host indisponivel (ICMP),Desastre,Sim
+1000192,2026-12-04 23:19:33,2026-12-05 00:14:33,55,servidor-web-02,Servico HTTP nao responde,Alta,Nao
+1000193,2026-12-05 08:40:50,2026-12-05 10:52:50,132,servidor-web-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000194,2026-12-05 20:32:37,2026-12-05 22:07:37,95,servidor-arquivos,CPU acima de 90% por 5 minutos,Alta,Sim
+1000195,2026-12-05 22:16:55,2026-12-06 00:54:55,158,servidor-arquivos,CPU acima de 90% por 5 minutos,Alta,Sim
+1000196,2026-12-06 20:18:33,2026-12-06 21:00:33,42,backup-01,Latencia alta no link WAN,Media,Nao
+1000197,2026-12-06 23:27:25,2026-12-07 00:16:25,49,backup-01,Backup noturno falhou,Alta,Nao
+1000198,2026-12-07 00:49:20,2026-12-07 01:49:20,60,servidor-arquivos,Fila de e-mails acima do limite,Media,Sim
+1000199,2026-12-07 05:20:19,2026-12-07 06:11:19,51,backup-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000200,2026-12-07 17:46:47,2026-12-07 19:43:47,117,servidor-arquivos,Zabbix agent is not available (for 5m),Alta,Sim
+1000201,2026-12-07 20:10:37,2026-12-07 22:53:37,163,servidor-arquivos,CPU acima de 90% por 5 minutos,Alta,Nao
+1000202,2026-12-07 22:25:44,2026-12-08 00:43:44,138,firewall-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000203,2026-12-07 23:32:43,2026-12-08 00:01:43,29,firewall-01,CPU acima de 90% por 5 minutos,Alta,Nao
+1000204,2026-12-08 00:39:22,2026-12-08 03:16:22,157,banco-dados-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000205,2026-12-08 04:49:44,2026-12-08 06:08:44,79,app-interno-01,Fila de e-mails acima do limite,Media,Sim
+1000206,2026-12-08 16:30:01,2026-12-08 17:15:01,45,backup-01,Backup noturno falhou,Alta,Sim
+1000207,2026-12-09 17:40:48,2026-12-09 19:34:48,114,roteador-matriz,Zabbix agent is not available (for 5m),Alta,Sim
+1000208,2026-12-10 20:44:32,2026-12-10 21:29:32,45,servidor-arquivos,Backup noturno falhou,Alta,Sim
+1000209,2026-12-12 07:01:42,2026-12-12 08:01:42,60,firewall-01,Disco com menos de 15% livre,Media,Sim
+1000210,2026-12-12 08:12:04,2026-12-12 10:28:04,136,servidor-web-02,Backup noturno falhou,Alta,Sim
+1000211,2026-12-12 17:26:19,2026-12-12 17:38:19,12,servidor-web-01,Memoria acima de 85%,Media,Sim
+1000212,2026-12-12 19:57:03,2026-12-12 22:41:03,164,roteador-matriz,CPU acima de 90% por 5 minutos,Alta,Sim
+1000213,2026-12-13 08:59:26,2026-12-13 10:14:26,75,roteador-matriz,Zabbix agent is not available (for 5m),Alta,Sim
+1000214,2026-12-13 10:25:38,2026-12-13 10:30:38,5,firewall-01,Certificado SSL vence em 7 dias,Aviso,Nao
+1000215,2026-12-13 11:50:02,2026-12-13 13:14:02,84,banco-dados-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000216,2026-12-14 05:57:12,2026-12-14 07:48:12,111,roteador-matriz,CPU acima de 90% por 5 minutos,Alta,Sim
+1000217,2026-12-14 06:05:47,2026-12-14 06:57:47,52,app-interno-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000218,2026-12-14 18:25:06,2026-12-14 19:21:06,56,servidor-web-02,Disco com menos de 15% livre,Media,Sim
+1000219,2026-12-14 20:40:21,2026-12-15 00:46:21,246,firewall-01,Host indisponivel (ICMP),Desastre,Sim
+1000220,2026-12-16 02:35:50,2026-12-16 04:57:50,142,app-interno-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000221,2026-12-16 03:37:31,2026-12-16 05:50:31,133,servidor-web-02,Servico HTTP nao responde,Alta,Nao
+1000222,2026-12-16 07:07:27,2026-12-16 07:59:27,52,firewall-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000223,2026-12-16 15:02:51,2026-12-16 16:59:51,117,firewall-01,Servico HTTP nao responde,Alta,Sim
+1000224,2026-12-16 23:25:01,2026-12-17 00:14:01,49,roteador-matriz,CPU acima de 90% por 5 minutos,Alta,Sim
+1000225,2026-12-17 19:07:40,2026-12-17 20:15:40,68,app-interno-01,Disco com menos de 15% livre,Media,Sim
+1000226,2026-12-17 20:01:37,2026-12-17 20:43:37,42,servidor-arquivos,Disco com menos de 15% livre,Media,Nao
+1000227,2026-12-18 06:28:33,2026-12-18 06:49:33,21,servidor-web-02,Disco com menos de 15% livre,Media,Sim
+1000228,2026-12-18 07:23:23,2026-12-18 08:16:23,53,servidor-web-01,Servico HTTP nao responde,Alta,Sim
+1000229,2026-12-18 14:48:40,2026-12-18 15:39:40,51,app-interno-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000230,2026-12-19 00:39:46,2026-12-19 01:12:46,33,firewall-01,Servico HTTP nao responde,Alta,Sim
+1000231,2026-12-19 04:33:46,2026-12-19 05:10:46,37,banco-dados-01,Memoria acima de 85%,Media,Sim
+1000232,2026-12-19 06:50:52,2026-12-19 09:32:52,162,servidor-arquivos,CPU acima de 90% por 5 minutos,Alta,Sim
+1000233,2026-12-19 09:47:12,2026-12-19 11:56:12,129,servidor-web-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000234,2026-12-19 19:26:19,2026-12-19 19:53:19,27,banco-dados-01,Servico HTTP nao responde,Alta,Sim
+1000235,2026-12-20 08:22:25,2026-12-20 08:49:25,27,servidor-web-01,Certificado SSL vence em 7 dias,Aviso,Sim
+1000236,2026-12-20 09:45:54,2026-12-20 10:22:54,37,banco-dados-01,Servico HTTP nao responde,Alta,Sim
+1000237,2026-12-21 17:53:03,2026-12-21 20:28:03,155,roteador-matriz,CPU acima de 90% por 5 minutos,Alta,Sim
+1000238,2026-12-21 23:19:28,2026-12-22 00:58:28,99,servidor-arquivos,CPU acima de 90% por 5 minutos,Alta,Sim
+1000239,2026-12-22 06:52:12,2026-12-22 07:25:12,33,banco-dados-01,CPU acima de 90% por 5 minutos,Alta,Sim
+1000240,2026-12-22 15:31:38,2026-12-22 17:00:38,89,backup-01,Servico HTTP nao responde,Alta,Sim
+1000241,2026-12-22 21:30:40,2026-12-22 22:14:40,44,roteador-matriz,Disco com menos de 15% livre,Media,Sim
+1000242,2026-12-22 22:35:55,2026-12-22 23:21:55,46,backup-01,Disco com menos de 15% livre,Media,Sim
+1000243,2026-12-23 01:55:03,2026-12-23 04:48:03,173,servidor-web-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000244,2026-12-23 05:08:45,2026-12-23 06:03:45,55,firewall-01,Zabbix agent is not available (for 5m),Alta,Sim
+1000245,2026-12-23 06:17:47,2026-12-23 07:22:47,65,banco-dados-01,Memoria acima de 85%,Media,Sim
+1000246,2026-12-23 13:08:28,2026-12-23 15:51:28,163,servidor-arquivos,Zabbix agent is not available (for 5m),Alta,Sim
+1000247,2026-12-24 06:57:01,2026-12-24 07:21:01,24,backup-01,CPU acima de 90% por 5 minutos,Alta,Nao
+1000248,2026-12-25 00:46:55,2026-12-25 02:09:55,83,app-interno-01,Memoria acima de 85%,Media,Sim
+1000249,2026-12-25 05:38:56,2026-12-25 06:03:56,25,servidor-arquivos,CPU acima de 90% por 5 minutos,Alta,Sim
