@@ -23,11 +23,25 @@
 <body>
 <main>
   <h1>Registro de acionamento</h1>
-  <p class="sub">Protótipo de laboratório com alertas fictícios. Na versão real do lab, a tabela viria da API do Zabbix.</p>
+  <p class="sub">Protótipo de laboratório. Sem token, mostra alertas fictícios; com o token da API do seu Zabbix, busca os problemas ativos de verdade.</p>
+  <div class="linha">
+    <div>
+      <label for="apiUrl">URL da API do Zabbix</label>
+      <input id="apiUrl" value="/api">
+    </div>
+    <div>
+      <label for="apiToken">Token da API (só nesta aba, nunca vai para o GitHub)</label>
+      <input id="apiToken" type="password" placeholder="Cole o token do seu lab">
+    </div>
+  </div>
+  <button id="buscar">Buscar alertas do Zabbix</button>
+  <span id="statusApi"></span>
+
   <table>
     <thead><tr><th>Horário</th><th>Criticidade</th><th>Host</th><th>Problema</th><th>ID</th></tr></thead>
     <tbody id="alertas"></tbody>
   </table>
+
   <div class="linha">
     <div>
       <label for="equipe">Equipe acionada</label>
@@ -41,19 +55,22 @@
       <input id="acionado" placeholder="Nome de quem foi acionado">
     </div>
   </div>
+
   <label for="analista">Analista que tratou o caso (você)</label>
   <input id="analista" placeholder="Seu nome">
+
   <label for="saida">Template para o WhatsApp</label>
   <textarea id="saida" readonly></textarea>
   <button id="copiar">Copiar template</button>
   <span id="ok"></span>
+
   <label for="linha">Comentário do Zabbix (acknowledge)</label>
   <textarea id="linha" readonly style="min-height:60px"></textarea>
   <button id="copiarLinha">Copiar comentário</button>
   <span id="okLinha"></span>
 </main>
 <script>
-const alertas=[
+let alertas=[
  {hora:"24/12 05:42:10",sev:"Alta",emoji:"🟠",classe:"alta",host:"servidor-lab-01",problema:"Zabbix agent is not available (for 5m)",id:"1000001"},
  {hora:"24/12 05:17:03",sev:"Desastre",emoji:"🔴",classe:"desastre",host:"roteador-lab",problema:"Host indisponível (ICMP)",id:"1000002"},
  {hora:"24/12 04:58:47",sev:"Média",emoji:"🟡",classe:"media",host:"banco-lab-02",problema:"Disco com menos de 15% livre",id:"1000003"},
@@ -97,6 +114,39 @@ document.getElementById('copiar').onclick=async()=>{
 document.getElementById('copiarLinha').onclick=async()=>{
   await navigator.clipboard.writeText(document.getElementById('linha').value);
   document.getElementById('okLinha').textContent=' Copiado!';
+};
+async function rpc(metodo,params){
+  const url=document.getElementById('apiUrl').value;
+  const token=document.getElementById('apiToken').value.trim();
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+    body:JSON.stringify({jsonrpc:'2.0',method:metodo,params:params,id:1})});
+  const j=await r.json();
+  if(j.error) throw new Error(j.error.data||j.error.message);
+  return j.result;
+}
+const sevMap={0:['Não classificado','⚪','media'],1:['Informação','🔵','media'],2:['Aviso','🟡','media'],3:['Média','🟠','media'],4:['Alta','🟠','alta'],5:['Desastre','🔴','desastre']};
+function fmtHora(clock){
+  const d=new Date(clock*1000),p=n=>String(n).padStart(2,'0');
+  return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+document.getElementById('buscar').onclick=async()=>{
+  const st=document.getElementById('statusApi');
+  if(!document.getElementById('apiToken').value.trim()){st.textContent=' Cole o token primeiro.';return;}
+  st.textContent=' Buscando...';
+  try{
+    const problemas=await rpc('problem.get',{output:['eventid','name','severity','clock','objectid'],source:0,object:0,recent:false,sortfield:['eventid'],sortorder:'DESC'});
+    if(!problemas.length){st.textContent=' Nenhum problema ativo no Zabbix.';return;}
+    const triggers=await rpc('trigger.get',{output:['triggerid'],triggerids:problemas.map(x=>x.objectid),selectHosts:['host','name']});
+    const hostPorTrigger={};
+    triggers.forEach(t=>{hostPorTrigger[t.triggerid]=(t.hosts&&t.hosts[0])?(t.hosts[0].name||t.hosts[0].host):'(host)';});
+    alertas=problemas.map(x=>{const m=sevMap[x.severity]||sevMap[0];return{
+      hora:fmtHora(+x.clock),sev:m[0],emoji:m[1],classe:m[2],
+      host:hostPorTrigger[x.objectid]||'(host)',problema:x.name,id:x.eventid};});
+    sel=0;render();
+    st.textContent=` ${alertas.length} problema(s) ativo(s) carregado(s).`;
+  }catch(e){
+    st.textContent=' Erro ao buscar: '+e.message+' (confira token e se o servidor local está rodando)';
+  }
 };
 render();
 </script>
