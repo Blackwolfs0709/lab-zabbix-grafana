@@ -21,7 +21,7 @@ ENTRADA = Path(sys.argv[1]) if len(sys.argv) > 1 else BASE / "dados" / "incident
 if not ENTRADA.is_absolute():
     ENTRADA = BASE / ENTRADA
 SAIDA = BASE / "grafana-governanca.json"
-DS = {"type": "grafana-testdata-datasource", "uid": "grafana-testdata-datasource"}
+DS = "${DS_TESTDATA}"
 
 
 def painel(pid, titulo, tipo, x, y, w, h, csv_texto, extra=None):
@@ -80,6 +80,11 @@ def main():
         "schemaVersion": 39, "version": 1, "refresh": "",
         "timezone": "America/Sao_Paulo",
         "tags": ["governanca", "noc", "lab"],
+        "__inputs": [{
+            "name": "DS_TESTDATA", "label": "TestData", "description": "",
+            "type": "datasource", "pluginId": "grafana-testdata-datasource",
+            "pluginName": "TestData",
+        }],
         "panels": [
             stat(1, "Total de incidentes", total, 0),
             stat(2, "MTTR (min)", round(mttr, 1), 6),
