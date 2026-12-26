@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Relatório mensal do NOC - novembro de 2026</title>
+<style>
+  body { background:#0f2a30; color:#e8f1f2; font-family:system-ui,sans-serif; margin:0; padding:32px; }
+  h1 { margin:0; font-size:30px; } .sub { color:#9fc3c9; margin:4px 0 24px; }
+  .cartoes { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+  .cartao { background:#173a42; border-radius:12px; padding:18px; }
+  .cartao-rotulo { color:#9fc3c9; font-size:13px; text-transform:uppercase; letter-spacing:.05em; }
+  .cartao-valor { font-size:34px; font-weight:700; margin:6px 0 2px; }
+  .cartao-var { color:#7fd4de; font-size:13px; min-height:16px; }
+  .grade { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; margin-top:16px; }
+  .painel { background:#173a42; border-radius:12px; padding:18px; }
+  .painel h2 { margin:0 0 14px; font-size:16px; }
+  .linha { display:flex; align-items:center; gap:10px; margin:8px 0; font-size:14px; }
+  .rotulo { width:38%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .trilho { flex:1; background:#0f2a30; border-radius:6px; height:14px; }
+  .barra { display:block; height:100%; border-radius:6px; }
+  .valor { width:84px; text-align:right; color:#cfe6ea; }
+  ul { margin:0; padding-left:18px; line-height:1.6; }
+  footer { color:#9fc3c9; font-size:12px; margin-top:24px; }
+  @media print { body { background:#fff; color:#111; } .cartao,.painel { background:#eef4f5; } }
+</style></head><body>
+<h1>Relatório mensal do NOC</h1>
+<p class="sub">novembro de 2026 · 85 incidentes · gerado automáticamente a partir do CSV de incidentes</p>
+<div class="cartoes"><div class="cartao"><div class="cartao-rotulo">Total de incidentes</div><div class="cartao-valor">85</div><div class="cartao-var">▲ 6,2% vs mês anterior</div></div>
+<div class="cartao"><div class="cartao-rotulo">MTTR (min)</div><div class="cartao-valor">84,5</div><div class="cartao-var">▲ 3,0% vs mês anterior</div></div>
+<div class="cartao"><div class="cartao-rotulo">Horas de indisponibilidade</div><div class="cartao-valor">119,7</div><div class="cartao-var">▲ 9,5% vs mês anterior</div></div>
+<div class="cartao"><div class="cartao-rotulo">% reconhecidos</div><div class="cartao-valor">77,6%</div><div class="cartao-var">▼ 10,0% vs mês anterior</div></div></div>
+<div class="grade">
+  <div class="painel"><h2>Incidentes por criticidade</h2><div class="linha"><span class="rotulo">Desastre</span><span class="trilho"><span class="barra" style="width:11,6%;background:#e57373"></span></span><span class="valor">5 (5.9%)</span></div>
+<div class="linha"><span class="rotulo">Alta</span><span class="trilho"><span class="barra" style="width:100,0%;background:#e57373"></span></span><span class="valor">43 (50.6%)</span></div>
+<div class="linha"><span class="rotulo">Media</span><span class="trilho"><span class="barra" style="width:76,7%;background:#e57373"></span></span><span class="valor">33 (38.8%)</span></div>
+<div class="linha"><span class="rotulo">Aviso</span><span class="trilho"><span class="barra" style="width:9,3%;background:#e57373"></span></span><span class="valor">4 (4.7%)</span></div></div>
+  <div class="painel"><h2>Top 5 hosts</h2><div class="linha"><span class="rotulo">app-interno-01</span><span class="trilho"><span class="barra" style="width:100,0%;background:#00acc1"></span></span><span class="valor">18 (21.2%)</span></div>
+<div class="linha"><span class="rotulo">backup-01</span><span class="trilho"><span class="barra" style="width:66,7%;background:#00acc1"></span></span><span class="valor">12 (14.1%)</span></div>
+<div class="linha"><span class="rotulo">servidor-web-02</span><span class="trilho"><span class="barra" style="width:66,7%;background:#00acc1"></span></span><span class="valor">12 (14.1%)</span></div>
+<div class="linha"><span class="rotulo">roteador-matriz</span><span class="trilho"><span class="barra" style="width:61,1%;background:#00acc1"></span></span><span class="valor">11 (12.9%)</span></div>
+<div class="linha"><span class="rotulo">firewall-01</span><span class="trilho"><span class="barra" style="width:55,6%;background:#00acc1"></span></span><span class="valor">10 (11.8%)</span></div></div>
+  <div class="painel"><h2>Top 5 problemas</h2><div class="linha"><span class="rotulo">CPU acima de 90% por 5 minutos</span><span class="trilho"><span class="barra" style="width:100,0%;background:#ba68c8"></span></span><span class="valor">18 (21.2%)</span></div>
+<div class="linha"><span class="rotulo">Zabbix agent is not available (for 5m)</span><span class="trilho"><span class="barra" style="width:83,3%;background:#ba68c8"></span></span><span class="valor">15 (17.6%)</span></div>
+<div class="linha"><span class="rotulo">Disco com menos de 15% livre</span><span class="trilho"><span class="barra" style="width:55,6%;background:#ba68c8"></span></span><span class="valor">10 (11.8%)</span></div>
+<div class="linha"><span class="rotulo">Memoria acima de 85%</span><span class="trilho"><span class="barra" style="width:50,0%;background:#ba68c8"></span></span><span class="valor">9 (10.6%)</span></div>
+<div class="linha"><span class="rotulo">Fila de e-mails acima do limite</span><span class="trilho"><span class="barra" style="width:38,9%;background:#ba68c8"></span></span><span class="valor">7 (8.2%)</span></div></div>
+  <div class="painel"><h2>Incidentes por semana do mês</h2><div class="linha"><span class="rotulo">Semana 1</span><span class="trilho"><span class="barra" style="width:66,7%;background:#4db6ac"></span></span><span class="valor">16 (18.8%)</span></div>
+<div class="linha"><span class="rotulo">Semana 2</span><span class="trilho"><span class="barra" style="width:91,7%;background:#4db6ac"></span></span><span class="valor">22 (25.9%)</span></div>
+<div class="linha"><span class="rotulo">Semana 3</span><span class="trilho"><span class="barra" style="width:100,0%;background:#4db6ac"></span></span><span class="valor">24 (28.2%)</span></div>
+<div class="linha"><span class="rotulo">Semana 4</span><span class="trilho"><span class="barra" style="width:87,5%;background:#4db6ac"></span></span><span class="valor">21 (24.7%)</span></div>
+<div class="linha"><span class="rotulo">Semana 5</span><span class="trilho"><span class="barra" style="width:8,3%;background:#4db6ac"></span></span><span class="valor">2 (2.4%)</span></div></div>
+</div>
+<div class="painel" style="margin-top:16px"><h2>Leitura do mês</h2><ul><li>O host <b>app-interno-01</b> concentrou 18 incidentes (21,2% do mês) e merece investigação de causa raiz.</li>
+<li>O problema mais recorrente foi <b>CPU acima de 90% por 5 minutos</b>, com 18 ocorrências.</li>
+<li>48 incidentes foram de criticidade Alta ou Desastre (56,5% do total).</li>
+<li>O volume subiu em relação a outubro (80 → 85 incidentes) e o MTTR foi de 82,0 para 84,5 minutos.</li></ul></div>
+<footer>Governança NOC - laboratório pessoal. Dados de exemplo quando gerado da base fictícia.</footer>
+</body></html>
