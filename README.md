@@ -47,6 +47,10 @@ Painel de tabela em largura total que cruza três itens do Zabbix numa única vi
 
 ![Tabela multi-métrica no Grafana](docs/grafana-tabela-multi-metrica.png)
 
+## Registro de acionamento (protótipo)
+
+O protótipo em [`registro-acionamento/index.html`](registro-acionamento/index.html) é uma página local que lista alertas (horário, criticidade, host e problema), permite selecionar a equipe acionada e o analista que tratou o caso e gera o template de registro para WhatsApp, com botão de copiar. Os alertas atuais são fictícios, apenas para laboratório; o próximo passo é consultar a API do Zabbix do lab.
+
 ## Como subir o ambiente
 
 Pré-requisito: Docker com Compose.
