@@ -11,10 +11,12 @@
   table{width:100%;border-collapse:collapse;margin:16px 0;background:#1a2127}
   th,td{padding:10px;border-bottom:1px solid #2b353d;text-align:left;font-size:14px}
   tr.alerta{cursor:pointer} tr.alerta:hover{background:#22303a} tr.sel{background:#123e43}
-  .sev{font-weight:700}.high{color:#ff9d5c}.disaster{color:#ff6b6b}.avg{color:#ffd166}
+  .sev{font-weight:700}.alta{color:#ff9d5c}.desastre{color:#ff6b6b}.media{color:#ffd166}
   label{display:block;margin:14px 0 6px;color:#cfe3e8}
-  select,input{width:100%;padding:10px;border-radius:8px;border:1px solid #2b353d;background:#1a2127;color:#eee}
-  textarea{width:100%;min-height:190px;padding:12px;border-radius:8px;border:1px solid #2b353d;background:#0d1114;color:#eee}
+  select,input{width:100%;padding:10px;border-radius:8px;border:1px solid #2b353d;background:#1a2127;color:#eee;box-sizing:border-box}
+  .linha{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.linha{grid-template-columns:1fr}}
+  textarea{width:100%;min-height:230px;padding:12px;border-radius:8px;border:1px solid #2b353d;background:#0d1114;color:#eee;box-sizing:border-box}
   button{margin-top:12px;padding:11px 18px;border:0;border-radius:8px;background:#40b4be;color:#062a2e;font-weight:700;cursor:pointer}
 </style>
 </head>
@@ -24,15 +26,23 @@
   <p class="sub">Protótipo de laboratório com alertas fictícios. Na versão real do lab, a tabela viria da API do Zabbix.</p>
 
   <table>
-    <thead><tr><th>Horário</th><th>Criticidade</th><th>Host</th><th>Problema</th></tr></thead>
+    <thead><tr><th>Horário</th><th>Criticidade</th><th>Host</th><th>Problema</th><th>ID</th></tr></thead>
     <tbody id="alertas"></tbody>
   </table>
 
-  <label for="equipe">Equipe acionada</label>
-  <select id="equipe">
-    <option>Infraestrutura</option><option>Redes</option><option>Banco de dados</option>
-    <option>Aplicações</option><option>Segurança</option><option>Fornecedor externo</option>
-  </select>
+  <div class="linha">
+    <div>
+      <label for="equipe">Equipe acionada</label>
+      <select id="equipe">
+        <option>Infra</option><option>Redes</option><option>Banco de dados</option>
+        <option>Aplicações</option><option>Segurança</option><option>Fornecedor externo</option>
+      </select>
+    </div>
+    <div>
+      <label for="acionado">Pessoa acionada</label>
+      <input id="acionado" placeholder="Nome de quem foi acionado">
+    </div>
+  </div>
 
   <label for="analista">Analista que tratou o caso (você)</label>
   <input id="analista" placeholder="Seu nome">
@@ -44,34 +54,39 @@
 </main>
 <script>
 const alertas=[
- {hora:"24/12/2026 05:42",sev:"High",classe:"high",host:"servidor-web-01",problema:"CPU acima de 90% por 5 minutos"},
- {hora:"24/12/2026 05:17",sev:"Disaster",classe:"disaster",host:"roteador-matriz",problema:"Host indisponível (ICMP)"},
- {hora:"24/12/2026 04:58",sev:"Average",classe:"avg",host:"banco-dados-02",problema:"Disco com menos de 15% livre"},
+ {hora:"24/12 05:42:10",sev:"Alta",emoji:"🟠",classe:"alta",host:"servidor-lab-01",problema:"Zabbix agent is not available (for 5m)",id:"1000001"},
+ {hora:"24/12 05:17:03",sev:"Desastre",emoji:"🔴",classe:"desastre",host:"roteador-lab",problema:"Host indisponível (ICMP)",id:"1000002"},
+ {hora:"24/12 04:58:47",sev:"Média",emoji:"🟡",classe:"media",host:"banco-lab-02",problema:"Disco com menos de 15% livre",id:"1000003"},
 ];
 let sel=0;
 const tbody=document.getElementById('alertas');
 function render(){
   tbody.innerHTML=alertas.map((a,i)=>`<tr class="alerta ${i===sel?'sel':''}" data-i="${i}">
-    <td>${a.hora}</td><td class="sev ${a.classe}">${a.sev}</td><td>${a.host}</td><td>${a.problema}</td></tr>`).join('');
+    <td>${a.hora}</td><td class="sev ${a.classe}">${a.emoji} ${a.sev}</td><td>${a.host}</td><td>${a.problema}</td><td>${a.id}</td></tr>`).join('');
   document.querySelectorAll('tr.alerta').forEach(tr=>tr.onclick=()=>{sel=+tr.dataset.i;render();});
   gerar();
 }
 function gerar(){
   const a=alertas[sel];
   const equipe=document.getElementById('equipe').value;
+  const acionado=document.getElementById('acionado').value||'(pessoa acionada)';
   const analista=document.getElementById('analista').value||'(seu nome)';
   document.getElementById('saida').value=
-`🚨 *Registro de acionamento*
+`🚨 ABERTURA DE INCIDENTE
 
-*Horário do alerta:* ${a.hora}
-*Criticidade:* ${a.sev}
-*Host:* ${a.host}
-*Problema:* ${a.problema}
+🖥️ ${a.host}
 
-*Equipe acionada:* ${equipe}
-*Analista NOC:* ${analista}`;
+⚠️ ${a.problema}
+${a.emoji} ${a.sev}
+
+🆔 ${a.id}
+🕐 ${a.hora}
+
+👤 ${analista}
+📤 ${equipe} / ${acionado}`;
 }
 document.getElementById('equipe').onchange=gerar;
+document.getElementById('acionado').oninput=gerar;
 document.getElementById('analista').oninput=gerar;
 document.getElementById('copiar').onclick=async()=>{
   await navigator.clipboard.writeText(document.getElementById('saida').value);
