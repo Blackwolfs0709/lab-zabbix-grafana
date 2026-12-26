@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro de acionamento — protótipo lab</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#12161a;color:#eee;margin:0;padding:24px}
+  main{max-width:860px;margin:auto}
+  h1{font-size:22px} .sub{color:#9db4ba}
+  table{width:100%;border-collapse:collapse;margin:16px 0;background:#1a2127}
+  th,td{padding:10px;border-bottom:1px solid #2b353d;text-align:left;font-size:14px}
+  tr.alerta{cursor:pointer} tr.alerta:hover{background:#22303a} tr.sel{background:#123e43}
+  .sev{font-weight:700}.high{color:#ff9d5c}.disaster{color:#ff6b6b}.avg{color:#ffd166}
+  label{display:block;margin:14px 0 6px;color:#cfe3e8}
+  select,input{width:100%;padding:10px;border-radius:8px;border:1px solid #2b353d;background:#1a2127;color:#eee}
+  textarea{width:100%;min-height:190px;padding:12px;border-radius:8px;border:1px solid #2b353d;background:#0d1114;color:#eee}
+  button{margin-top:12px;padding:11px 18px;border:0;border-radius:8px;background:#40b4be;color:#062a2e;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <h1>Registro de acionamento</h1>
+  <p class="sub">Protótipo de laboratório com alertas fictícios. Na versão real do lab, a tabela viria da API do Zabbix.</p>
+
+  <table>
+    <thead><tr><th>Horário</th><th>Criticidade</th><th>Host</th><th>Problema</th></tr></thead>
+    <tbody id="alertas"></tbody>
+  </table>
+
+  <label for="equipe">Equipe acionada</label>
+  <select id="equipe">
+    <option>Infraestrutura</option><option>Redes</option><option>Banco de dados</option>
+    <option>Aplicações</option><option>Segurança</option><option>Fornecedor externo</option>
+  </select>
+
+  <label for="analista">Analista que tratou o caso (você)</label>
+  <input id="analista" placeholder="Seu nome">
+
+  <label for="saida">Template para o WhatsApp</label>
+  <textarea id="saida" readonly></textarea>
+  <button id="copiar">Copiar template</button>
+  <span id="ok"></span>
+</main>
+<script>
+const alertas=[
+ {hora:"24/12/2026 05:42",sev:"High",classe:"high",host:"servidor-web-01",problema:"CPU acima de 90% por 5 minutos"},
+ {hora:"24/12/2026 05:17",sev:"Disaster",classe:"disaster",host:"roteador-matriz",problema:"Host indisponível (ICMP)"},
+ {hora:"24/12/2026 04:58",sev:"Average",classe:"avg",host:"banco-dados-02",problema:"Disco com menos de 15% livre"},
+];
+let sel=0;
+const tbody=document.getElementById('alertas');
+function render(){
+  tbody.innerHTML=alertas.map((a,i)=>`<tr class="alerta ${i===sel?'sel':''}" data-i="${i}">
+    <td>${a.hora}</td><td class="sev ${a.classe}">${a.sev}</td><td>${a.host}</td><td>${a.problema}</td></tr>`).join('');
+  document.querySelectorAll('tr.alerta').forEach(tr=>tr.onclick=()=>{sel=+tr.dataset.i;render();});
+  gerar();
+}
+function gerar(){
+  const a=alertas[sel];
+  const equipe=document.getElementById('equipe').value;
+  const analista=document.getElementById('analista').value||'(seu nome)';
+  document.getElementById('saida').value=
+`🚨 *Registro de acionamento*
+
+*Horário do alerta:* ${a.hora}
+*Criticidade:* ${a.sev}
+*Host:* ${a.host}
+*Problema:* ${a.problema}
+
+*Equipe acionada:* ${equipe}
+*Analista NOC:* ${analista}`;
+}
+document.getElementById('equipe').onchange=gerar;
+document.getElementById('analista').oninput=gerar;
+document.getElementById('copiar').onclick=async()=>{
+  await navigator.clipboard.writeText(document.getElementById('saida').value);
+  document.getElementById('ok').textContent=' Copiado!';
+};
+render();
+</script>
+</body>
+</html>
