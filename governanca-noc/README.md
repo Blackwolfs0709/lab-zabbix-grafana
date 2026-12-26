@@ -46,6 +46,14 @@ Horas de indisponibilidade = SUM(incidentes[duracao_min]) / 60
 3. **Padrão temporal** — incidentes por dia da semana x hora (mapa de
    calor) para enxergar janela crítica.
 
+### Painel no Grafana (alternativa sem Power BI)
+
+Rodar `python3 gerar_dashboard_grafana.py` gera `grafana-governanca.json` a partir do CSV de incidentes. Para importar no Grafana, acesse **Dashboards > New > Import**, selecione o arquivo `grafana-governanca.json` e confirme a importação.
+
+O painel traz painéis de total de incidentes, MTTR, % reconhecidos, horas de indisponibilidade, incidentes críticos, incidentes por semana, distribuição por criticidade, top hosts e top problemas.
+
+Ele usa a fonte de dados **TestData**, com os agregados embutidos no próprio JSON, sem necessidade de plugin adicional.
+
 ## Projeto 2 — Relatório mensal automatizado (em breve)
 
 Script que gera o relatório mensal de operação do lab (uptime,
