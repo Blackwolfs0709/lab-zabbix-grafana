@@ -71,7 +71,7 @@ def main():
         segunda = d.date().fromordinal(d.date().toordinal() - d.weekday())
         por_semana[segunda] += 1
     csv_semana = "time,incidentes\n" + "\n".join(
-        f"{d.isoformat()}T00:00:00,{por_semana[d]}" for d in sorted(por_semana))
+        f"{int(datetime(d.year, d.month, d.day).timestamp() * 1000)},{por_semana[d]}" for d in sorted(por_semana))
 
     bar = {"options": {"orientation": "horizontal", "showValue": "always"}}
     dashboard = {
