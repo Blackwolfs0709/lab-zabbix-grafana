@@ -1,0 +1,71 @@
+host,problema,ocorrencias,participacao_pct,curtos_pct,nao_reconhecidos_pct,flapping_pct,madrugada_pct,indice_ruido,acao_sugerida
+servidor-arquivos,CPU acima de 90% por 5 minutos,10,4.0,0.0,30.0,11.1,30.0,24.7,Ninguém reconhece: revisar severidade e roteamento; talvez não deva acordar a equipe.
+app-interno-01,CPU acima de 90% por 5 minutos,10,4.0,0.0,10.0,22.2,40.0,24.4,Flapping: criar dependência entre triggers ou agrupar notificações do mesmo host.
+firewall-01,CPU acima de 90% por 5 minutos,10,4.0,0.0,20.0,11.1,40.0,23.7,Alto volume: investigar causa raiz no host antes de mexer na trigger.
+roteador-matriz,CPU acima de 90% por 5 minutos,11,4.4,0.0,0.0,0.0,9.1,22.1,Alto volume: investigar causa raiz no host antes de mexer na trigger.
+servidor-web-02,Disco com menos de 15% livre,7,2.8,14.3,14.3,16.7,14.3,20.8,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-01,Zabbix agent is not available (for 5m),7,2.8,0.0,28.6,0.0,28.6,16.9,Monitorar: ruído dentro do aceitável por enquanto.
+backup-01,Zabbix agent is not available (for 5m),6,2.4,0.0,33.3,0.0,16.7,15.4,Ninguém reconhece: revisar severidade e roteamento; talvez não deva acordar a equipe.
+backup-01,CPU acima de 90% por 5 minutos,6,2.4,0.0,33.3,0.0,16.7,15.4,Ninguém reconhece: revisar severidade e roteamento; talvez não deva acordar a equipe.
+banco-dados-01,CPU acima de 90% por 5 minutos,7,2.8,0.0,0.0,0.0,0.0,14.1,Monitorar: ruído dentro do aceitável por enquanto.
+app-interno-01,Memoria acima de 85%,4,1.6,0.0,75.0,0.0,50.0,14.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-01,Memoria acima de 85%,4,1.6,25.0,25.0,0.0,25.0,14.0,Monitorar: ruído dentro do aceitável por enquanto.
+backup-01,Disco com menos de 15% livre,5,2.0,20.0,0.0,0.0,0.0,14.0,Monitorar: ruído dentro do aceitável por enquanto.
+roteador-matriz,Memoria acima de 85%,4,1.6,0.0,25.0,33.3,25.0,14.0,Monitorar: ruído dentro do aceitável por enquanto.
+roteador-matriz,Zabbix agent is not available (for 5m),5,2.0,0.0,0.0,25.0,0.0,13.8,Flapping: criar dependência entre triggers ou agrupar notificações do mesmo host.
+servidor-web-01,CPU acima de 90% por 5 minutos,6,2.4,0.0,16.7,0.0,16.7,13.7,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-02,Zabbix agent is not available (for 5m),6,2.4,0.0,16.7,0.0,16.7,13.7,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-02,Servico HTTP nao responde,4,1.6,0.0,50.0,0.0,25.0,12.0,Monitorar: ruído dentro do aceitável por enquanto.
+banco-dados-01,Servico HTTP nao responde,4,1.6,0.0,0.0,33.3,50.0,12.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-02,Backup noturno falhou,5,2.0,0.0,20.0,0.0,20.0,12.0,Monitorar: ruído dentro do aceitável por enquanto.
+firewall-01,Servico HTTP nao responde,5,2.0,0.0,20.0,0.0,20.0,12.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-02,CPU acima de 90% por 5 minutos,4,1.6,0.0,50.0,0.0,50.0,12.0,Monitorar: ruído dentro do aceitável por enquanto.
+firewall-01,Host indisponivel (ICMP),4,1.6,0.0,50.0,0.0,25.0,12.0,Monitorar: ruído dentro do aceitável por enquanto.
+firewall-01,Certificado SSL vence em 7 dias,3,1.2,33.3,33.3,0.0,33.3,12.0,Monitorar: ruído dentro do aceitável por enquanto.
+backup-01,Backup noturno falhou,5,2.0,0.0,20.0,0.0,0.0,12.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-02,Fila de e-mails acima do limite,3,1.2,0.0,66.7,0.0,0.0,10.0,Monitorar: ruído dentro do aceitável por enquanto.
+roteador-matriz,Disco com menos de 15% livre,5,2.0,0.0,0.0,0.0,40.0,10.0,Monitorar: ruído dentro do aceitável por enquanto.
+firewall-01,Disco com menos de 15% livre,4,1.6,0.0,25.0,0.0,25.0,10.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-01,Certificado SSL vence em 7 dias,3,1.2,0.0,66.7,0.0,0.0,10.0,Monitorar: ruído dentro do aceitável por enquanto.
+app-interno-01,Zabbix agent is not available (for 5m),5,2.0,0.0,0.0,0.0,60.0,10.0,Monitorar: ruído dentro do aceitável por enquanto.
+backup-01,Latencia alta no link WAN,3,1.2,0.0,66.7,0.0,0.0,10.0,Monitorar: ruído dentro do aceitável por enquanto.
+firewall-01,Latencia alta no link WAN,4,1.6,0.0,25.0,0.0,25.0,10.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-arquivos,Disco com menos de 15% livre,4,1.6,0.0,25.0,0.0,25.0,10.0,Monitorar: ruído dentro do aceitável por enquanto.
+roteador-matriz,Servico HTTP nao responde,4,1.6,0.0,0.0,0.0,50.0,8.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-02,Memoria acima de 85%,4,1.6,0.0,0.0,0.0,25.0,8.0,Monitorar: ruído dentro do aceitável por enquanto.
+roteador-matriz,Latencia alta no link WAN,4,1.6,0.0,0.0,0.0,25.0,8.0,Monitorar: ruído dentro do aceitável por enquanto.
+backup-01,Fila de e-mails acima do limite,3,1.2,0.0,33.3,0.0,66.7,8.0,Monitorar: ruído dentro do aceitável por enquanto.
+banco-dados-01,Memoria acima de 85%,4,1.6,0.0,0.0,0.0,25.0,8.0,Monitorar: ruído dentro do aceitável por enquanto.
+app-interno-01,Fila de e-mails acima do limite,2,0.8,50.0,0.0,0.0,100.0,8.0,Aumentar a janela de avaliação da trigger (ex.: média de 10 min) ou histerese: metade se resolve sozinha em até 15 min.
+app-interno-01,Certificado SSL vence em 7 dias,3,1.2,0.0,33.3,0.0,33.3,8.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-arquivos,Zabbix agent is not available (for 5m),4,1.6,0.0,0.0,0.0,0.0,8.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-arquivos,Host indisponivel (ICMP),2,0.8,0.0,50.0,0.0,0.0,6.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-arquivos,Latencia alta no link WAN,1,0.4,100.0,0.0,0.0,0.0,6.0,Aumentar a janela de avaliação da trigger (ex.: média de 10 min) ou histerese: metade se resolve sozinha em até 15 min.
+app-interno-01,Servico HTTP nao responde,3,1.2,0.0,0.0,0.0,33.3,6.0,Monitorar: ruído dentro do aceitável por enquanto.
+app-interno-01,Disco com menos de 15% livre,3,1.2,0.0,0.0,0.0,0.0,6.0,Monitorar: ruído dentro do aceitável por enquanto.
+banco-dados-01,Zabbix agent is not available (for 5m),3,1.2,0.0,0.0,0.0,66.7,6.0,Monitorar: ruído dentro do aceitável por enquanto.
+roteador-matriz,Certificado SSL vence em 7 dias,1,0.4,100.0,0.0,0.0,0.0,6.0,Aumentar a janela de avaliação da trigger (ex.: média de 10 min) ou histerese: metade se resolve sozinha em até 15 min.
+app-interno-01,Backup noturno falhou,2,0.8,0.0,0.0,0.0,0.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+firewall-01,Backup noturno falhou,2,0.8,0.0,0.0,0.0,0.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+banco-dados-01,Backup noturno falhou,2,0.8,0.0,0.0,0.0,0.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+roteador-matriz,Host indisponivel (ICMP),2,0.8,0.0,0.0,0.0,50.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+banco-dados-01,Fila de e-mails acima do limite,2,0.8,0.0,0.0,0.0,50.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+backup-01,Memoria acima de 85%,2,0.8,0.0,0.0,0.0,50.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-01,Fila de e-mails acima do limite,2,0.8,0.0,0.0,0.0,0.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+backup-01,Host indisponivel (ICMP),2,0.8,0.0,0.0,0.0,0.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+banco-dados-01,Certificado SSL vence em 7 dias,1,0.4,0.0,100.0,0.0,0.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-01,Servico HTTP nao responde,2,0.8,0.0,0.0,0.0,0.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-01,Host indisponivel (ICMP),1,0.4,0.0,100.0,0.0,0.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+app-interno-01,Host indisponivel (ICMP),1,0.4,0.0,100.0,0.0,100.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+firewall-01,Zabbix agent is not available (for 5m),2,0.8,0.0,0.0,0.0,50.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-arquivos,Backup noturno falhou,2,0.8,0.0,0.0,0.0,50.0,4.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-01,Latencia alta no link WAN,1,0.4,0.0,0.0,0.0,0.0,2.0,Monitorar: ruído dentro do aceitável por enquanto.
+firewall-01,Fila de e-mails acima do limite,1,0.4,0.0,0.0,0.0,0.0,2.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-arquivos,Servico HTTP nao responde,1,0.4,0.0,0.0,0.0,0.0,2.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-02,Latencia alta no link WAN,1,0.4,0.0,0.0,0.0,0.0,2.0,Monitorar: ruído dentro do aceitável por enquanto.
+roteador-matriz,Fila de e-mails acima do limite,1,0.4,0.0,0.0,0.0,100.0,2.0,Monitorar: ruído dentro do aceitável por enquanto.
+banco-dados-01,Disco com menos de 15% livre,1,0.4,0.0,0.0,0.0,0.0,2.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-02,Host indisponivel (ICMP),1,0.4,0.0,0.0,0.0,100.0,2.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-web-01,Disco com menos de 15% livre,1,0.4,0.0,0.0,0.0,100.0,2.0,Monitorar: ruído dentro do aceitável por enquanto.
+servidor-arquivos,Fila de e-mails acima do limite,1,0.4,0.0,0.0,0.0,100.0,2.0,Monitorar: ruído dentro do aceitável por enquanto.
+backup-01,Servico HTTP nao responde,1,0.4,0.0,0.0,0.0,0.0,2.0,Monitorar: ruído dentro do aceitável por enquanto.

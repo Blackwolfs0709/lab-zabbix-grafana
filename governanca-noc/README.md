@@ -61,10 +61,23 @@ python3 gerar_relatorio_mensal.py 2026-11 dados/incidentes.csv  # base real do l
 
 Exemplo gerado: `relatorio-2026-11.html` (85 incidentes, MTTR 84,5 min).
 
-## Projeto 3 — Análise de fadiga de alertas (em breve)
+## Projeto 3 — Análise de fadiga de alertas
 
-Estudo dos triggers que mais disparam e dos que se resolvem sozinhos em
-poucos minutos, com sugestões de ajuste de threshold e dependência.
+`analisar_fadiga_alertas.py` cruza os incidentes por par host + problema
+e calcula um índice de ruído de 0 a 100 (volume, autorresolução em até
+15 min, repetição em menos de 24 h — flapping — e falta de
+reconhecimento), sugerindo a ação de governança para cada alerta:
+ajustar a janela da trigger, criar dependência, agrupar notificações,
+revisar severidade/roteamento ou investigar causa raiz.
+
+```bash
+python3 analisar_fadiga_alertas.py                  # base de exemplo
+python3 analisar_fadiga_alertas.py dados/incidentes.csv  # base real do lab
+```
+
+Saídas: `fadiga-alertas.html` (relatório) e `fadiga-alertas.csv`
+(ranking completo). Na base de exemplo, o alerta mais ruidoso é
+"CPU acima de 90% por 5 minutos" em `servidor-arquivos` (índice 24,7).
 
 > Laboratório pessoal de estudos. Nenhum dado real de produção;
 > a base de exemplo é fictícia.

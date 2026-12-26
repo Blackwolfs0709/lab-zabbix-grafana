@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Fadiga de alertas - governança NOC</title>
+<style>
+  body { background:#0f2a30; color:#e8f1f2; font-family:system-ui,sans-serif; margin:0; padding:32px; }
+  h1 { margin:0; font-size:30px; } .sub { color:#9fc3c9; }
+  p.resumo { color:#cfe6ea; max-width:900px; line-height:1.6; }
+  table { width:100%; border-collapse:collapse; background:#173a42; border-radius:12px; overflow:hidden; font-size:14px; }
+  th, td { padding:10px 12px; text-align:left; vertical-align:top; }
+  th { color:#9fc3c9; text-transform:uppercase; font-size:12px; letter-spacing:.05em; }
+  tr:nth-child(even) td { background:#14323a; }
+  .ruído { color:#10222a; font-weight:700; border-radius:8px; padding:2px 8px; }
+  .ação { color:#cfe6ea; max-width:340px; line-height:1.45; }
+  footer { color:#9fc3c9; font-size:12px; margin-top:20px; }
+  @média print { body { background:#fff; color:#111; } table { background:#eef4f5; } }
+</style></head><body>
+<h1>Fadiga de alertas</h1>
+<p class="sub">249 incidentes analisados · índice de ruído 0-100 por par host + problema</p>
+<p class="resumo">O alerta mais ruidoso é <b>CPU acima de 90% por 5 minutos</b> em
+<b>servidor-arquivos</b>: 10 ocorrências
+(4,0% do volume), índice de ruído 24,7.
+A ação sugerida para ele: Ninguém reconhece: revisar severidade e roteamento; talvez não deva acordar a equipe.</p>
+<table>
+<tr><th>Host / problema</th><th>Ocorr.</th><th>% volume</th><th>Curtos ≤15min</th>
+<th>Flapping &lt;24h</th><th>Não reconhecidos</th><th>Ruído</th><th>Ação sugerida</th></tr>
+<tr><td><b>servidor-arquivos</b><br><span class='sub'>CPU acima de 90% por 5 minutos</span></td><td>10</td><td>4,0%</td><td>0,0%</td><td>11,1%</td><td>30,0%</td><td><span class='ruído' style='background:#4db6ac'>24,7</span></td><td class='ação'>Ninguém reconhece: revisar severidade e roteamento; talvez não deva acordar a equipe.</td></tr><tr><td><b>app-interno-01</b><br><span class='sub'>CPU acima de 90% por 5 minutos</span></td><td>10</td><td>4,0%</td><td>0,0%</td><td>22,2%</td><td>10,0%</td><td><span class='ruído' style='background:#4db6ac'>24,4</span></td><td class='ação'>Flapping: criar dependência entre triggers ou agrupar notificações do mesmo host.</td></tr><tr><td><b>firewall-01</b><br><span class='sub'>CPU acima de 90% por 5 minutos</span></td><td>10</td><td>4,0%</td><td>0,0%</td><td>11,1%</td><td>20,0%</td><td><span class='ruído' style='background:#4db6ac'>23,7</span></td><td class='ação'>Alto volume: investigar causa raiz no host antes de mexer na trigger.</td></tr><tr><td><b>roteador-matriz</b><br><span class='sub'>CPU acima de 90% por 5 minutos</span></td><td>11</td><td>4,4%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td><span class='ruído' style='background:#4db6ac'>22,1</span></td><td class='ação'>Alto volume: investigar causa raiz no host antes de mexer na trigger.</td></tr><tr><td><b>servidor-web-02</b><br><span class='sub'>Disco com menos de 15% livre</span></td><td>7</td><td>2,8%</td><td>14,3%</td><td>16,7%</td><td>14,3%</td><td><span class='ruído' style='background:#4db6ac'>20,8</span></td><td class='ação'>Monitorar: ruído dentro do aceitável por enquanto.</td></tr><tr><td><b>servidor-web-01</b><br><span class='sub'>Zabbix agent is not available (for 5m)</span></td><td>7</td><td>2,8%</td><td>0,0%</td><td>0,0%</td><td>28,6%</td><td><span class='ruído' style='background:#4db6ac'>16,9</span></td><td class='ação'>Monitorar: ruído dentro do aceitável por enquanto.</td></tr><tr><td><b>backup-01</b><br><span class='sub'>Zabbix agent is not available (for 5m)</span></td><td>6</td><td>2,4%</td><td>0,0%</td><td>0,0%</td><td>33,3%</td><td><span class='ruído' style='background:#4db6ac'>15,4</span></td><td class='ação'>Ninguém reconhece: revisar severidade e roteamento; talvez não deva acordar a equipe.</td></tr><tr><td><b>backup-01</b><br><span class='sub'>CPU acima de 90% por 5 minutos</span></td><td>6</td><td>2,4%</td><td>0,0%</td><td>0,0%</td><td>33,3%</td><td><span class='ruído' style='background:#4db6ac'>15,4</span></td><td class='ação'>Ninguém reconhece: revisar severidade e roteamento; talvez não deva acordar a equipe.</td></tr><tr><td><b>banco-dados-01</b><br><span class='sub'>CPU acima de 90% por 5 minutos</span></td><td>7</td><td>2,8%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td><span class='ruído' style='background:#4db6ac'>14,1</span></td><td class='ação'>Monitorar: ruído dentro do aceitável por enquanto.</td></tr><tr><td><b>app-interno-01</b><br><span class='sub'>Memoria acima de 85%</span></td><td>4</td><td>1,6%</td><td>0,0%</td><td>0,0%</td><td>75,0%</td><td><span class='ruído' style='background:#4db6ac'>14,0</span></td><td class='ação'>Monitorar: ruído dentro do aceitável por enquanto.</td></tr><tr><td><b>servidor-web-01</b><br><span class='sub'>Memoria acima de 85%</span></td><td>4</td><td>1,6%</td><td>25,0%</td><td>0,0%</td><td>25,0%</td><td><span class='ruído' style='background:#4db6ac'>14,0</span></td><td class='ação'>Monitorar: ruído dentro do aceitável por enquanto.</td></tr><tr><td><b>backup-01</b><br><span class='sub'>Disco com menos de 15% livre</span></td><td>5</td><td>2,0%</td><td>20,0%</td><td>0,0%</td><td>0,0%</td><td><span class='ruído' style='background:#4db6ac'>14,0</span></td><td class='ação'>Monitorar: ruído dentro do aceitável por enquanto.</td></tr>
+</table>
+<footer>Governança NOC - laboratório pessoal. Dados de exemplo quando gerado da base fictícia.
+Curtos = autorresolvidos em até 15 min; flapping = repetição em menos de 24 h.</footer>
+</body></html>
