@@ -24,12 +24,10 @@
 <main>
   <h1>Registro de acionamento</h1>
   <p class="sub">Protótipo de laboratório com alertas fictícios. Na versão real do lab, a tabela viria da API do Zabbix.</p>
-
   <table>
     <thead><tr><th>Horário</th><th>Criticidade</th><th>Host</th><th>Problema</th><th>ID</th></tr></thead>
     <tbody id="alertas"></tbody>
   </table>
-
   <div class="linha">
     <div>
       <label for="equipe">Equipe acionada</label>
@@ -43,14 +41,16 @@
       <input id="acionado" placeholder="Nome de quem foi acionado">
     </div>
   </div>
-
   <label for="analista">Analista que tratou o caso (você)</label>
   <input id="analista" placeholder="Seu nome">
-
   <label for="saida">Template para o WhatsApp</label>
   <textarea id="saida" readonly></textarea>
   <button id="copiar">Copiar template</button>
   <span id="ok"></span>
+  <label for="linha">Comentário do Zabbix (acknowledge)</label>
+  <textarea id="linha" readonly style="min-height:60px"></textarea>
+  <button id="copiarLinha">Copiar comentário</button>
+  <span id="okLinha"></span>
 </main>
 <script>
 const alertas=[
@@ -84,6 +84,8 @@ ${a.emoji} ${a.sev}
 
 👤 ${analista}
 📤 ${equipe} / ${acionado}`;
+  document.getElementById('linha').value=
+`ID ${a.id} | Analista: ${analista} | Acionado: ${equipe} / ${acionado} | Incidente: ${a.problema}`;
 }
 document.getElementById('equipe').onchange=gerar;
 document.getElementById('acionado').oninput=gerar;
@@ -91,6 +93,10 @@ document.getElementById('analista').oninput=gerar;
 document.getElementById('copiar').onclick=async()=>{
   await navigator.clipboard.writeText(document.getElementById('saida').value);
   document.getElementById('ok').textContent=' Copiado!';
+};
+document.getElementById('copiarLinha').onclick=async()=>{
+  await navigator.clipboard.writeText(document.getElementById('linha').value);
+  document.getElementById('okLinha').textContent=' Copiado!';
 };
 render();
 </script>
